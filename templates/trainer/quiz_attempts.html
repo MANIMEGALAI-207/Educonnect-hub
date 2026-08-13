@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Back Button -->
+    <div class="mb-3">
+        <a href="{{ url_for('trainer_quizzes') }}" class="btn rounded-pill px-4 py-2" style="background: #c9a84c; color: #fff; border: none;">
+            <i class="fas fa-arrow-left me-2"></i> Back to Quizzes
+        </a>
+    </div>
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h1 class="fw-bold" style="color: #1a1a2e; font-size: 1.8rem;">
+                <i class="fas fa-chart-line" style="color: #c9a84c;"></i> Quiz Attempts
+            </h1>
+            <p style="color: #6c757d;">{{ quiz.title }}</p>
+        </div>
+        <div>
+            <span class="badge px-4 py-2 rounded-pill" style="background: #c9a84c; color: #fff;">
+                <i class="fas fa-users me-1"></i> 
+                {{ attempts|length }} Total Attempts
+            </span>
+        </div>
+    </div>
+
+    <!-- Quiz Info Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="stats-card p-3 text-center rounded-4" style="background: #fff; border: 1px solid #e9ecef; border-top: 4px solid #c9a84c; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+                <p style="color: #6c757d; font-size: 0.8rem; margin-bottom: 2px;">Course</p>
+                <h6 class="fw-bold mb-0" style="color: #1a1a2e;">{{ quiz.course.title if quiz.course else 'N/A' }}</h6>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stats-card p-3 text-center rounded-4" style="background: #fff; border: 1px solid #e9ecef; border-top: 4px solid #c9a84c; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+                <p style="color: #6c757d; font-size: 0.8rem; margin-bottom: 2px;">Total Questions</p>
+                <h6 class="fw-bold mb-0" style="color: #c9a84c;">{{ quiz.questions|length }}</h6>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stats-card p-3 text-center rounded-4" style="background: #fff; border: 1px solid #e9ecef; border-top: 4px solid #c9a84c; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+                <p style="color: #6c757d; font-size: 0.8rem; margin-bottom: 2px;">Total Marks</p>
+                <h6 class="fw-bold mb-0" style="color: #28a745;">{{ quiz.total_marks }}</h6>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attempts Table -->
+    <div class="card border-0 shadow-sm rounded-4" style="border: 1px solid #e9ecef;">
+        <div class="card-header bg-transparent border-0 py-3">
+            <h5 class="fw-bold mb-0" style="color: #1a1a2e;"><i class="fas fa-list me-2" style="color: #c9a84c;"></i> Student Attempts</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <!-- ✅ No Blue Header -->
+                    <thead style="background: #f8f9fa !important;">
+                        <tr>
+                            <th class="ps-4 py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">#</th>
+                            <th class="py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Student</th>
+                            <th class="py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Score</th>
+                            <th class="py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Correct Answers</th>
+                            <th class="py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Total Questions</th>
+                            <th class="py-3 pe-4" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Attempted At</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for attempt in attempts %}
+                        <tr>
+                            <td class="ps-4" style="color: #1a1a2e;">{{ loop.index }}</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 30px; height: 30px; background: rgba(201,168,76,0.12);">
+                                        <span class="fw-bold" style="color: #c9a84c; font-size: 0.8rem;">{{ attempt.student.name[0]|upper if attempt.student else '?' }}</span>
+                                    </div>
+                                    <span style="color: #1a1a2e;">{{ attempt.student.name if attempt.student else 'Unknown' }}</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge px-3 py-2 rounded-pill" style="background: {% if attempt.score >= 70 %}#c9a84c{% elif attempt.score >= 40 %}#e8c84a{% else %}#dc3545{% endif %}; color: #fff;">
+                                    {{ attempt.score }}%
+                                </span>
+                            </td>
+                            <td>
+                                <span class="fw-bold" style="color: #1a1a2e;">{{ attempt.correct_answers }}/{{ attempt.total_questions }}</span>
+                            </td>
+                            <td>
+                                <span class="badge px-3 py-2 rounded-pill" style="background: #f8f9fa; color: #1a1a2e; border: 1px solid #e9ecef;">
+                                    {{ attempt.total_questions }}
+                                </span>
+                            </td>
+                            <td class="pe-4">
+                                <span class="badge px-3 py-2 rounded-pill" style="background: #f8f9fa; color: #1a1a2e; border: 1px solid #e9ecef;">
+                                    <i class="fas fa-calendar-alt me-1" style="color: #c9a84c;"></i>
+                                    {{ attempt.attempted_at.strftime('%Y-%m-%d %H:%M') if attempt.attempted_at else 'N/A' }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-4" style="color: #6c757d;">No attempts yet</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer bg-transparent border-0 py-3">
+            <small style="color: #6c757d;">Showing {{ attempts|length }} attempts</small>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ Force CSS - No Blue -->
+<style>
+    .stats-card {
+        transition: all 0.3s ease;
+    }
+    .stats-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(201,168,76,0.10) !important;
+    }
+    .btn {
+        transition: all 0.3s ease;
+    }
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(201,168,76,0.20);
+    }
+    .rounded-4 { border-radius: 20px !important; }
+    .table thead {
+        background: #f8f9fa !important;
+    }
+    .table thead th {
+        color: #1a1a2e !important;
+        background: #f8f9fa !important;
+        border-bottom: 2px solid #e9ecef !important;
+    }
+    .table tbody td {
+        color: #1a1a2e !important;
+    }
+    .table tbody tr:hover {
+        background: #f8f9fa !important;
+    }
+    .card-header {
+        background: transparent !important;
+        border-bottom: none !important;
+    }
+</style>
+{% endblock %}

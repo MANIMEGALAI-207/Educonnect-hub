@@ -1,0 +1,16 @@
+Assignment Submission
+
+Student: Nishanth
+Email: nishanth@gmail.com
+Assignment: Node.js Assignment 4: Database
+Course: Node.js Backend Development
+Submitted: 2026-07-12 12:26
+
+This is the submitted assignment file.
+
+--- Assignment Content ---
+I have completed this assignment.
+Here is my work.
+
+Thank you,
+Nishanth

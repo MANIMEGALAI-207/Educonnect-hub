@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Back Button -->
+    <div class="mb-3">
+        <a href="{{ url_for('student_dashboard') }}" class="btn rounded-pill px-4 py-2" style="background: #c9a84c; color: #fff; border: none;">
+            <i class="fas fa-arrow-left me-2"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h1 class="fw-bold" style="color: #1a1a2e; font-size: 1.8rem;">
+                <i class="fas fa-percent" style="color: #c9a84c;"></i> My Marks
+            </h1>
+            <p style="color: #6c757d;">Track your academic performance across all courses</p>
+        </div>
+        <div>
+            <span class="badge px-4 py-2 rounded-pill" style="background: #c9a84c; color: #fff; font-size: 0.9rem;">
+                <i class="fas fa-graduation-cap me-1"></i> 
+                {{ marks_data|length }} Courses
+            </span>
+        </div>
+    </div>
+
+    <!-- Marks Summary Table -->
+    {% if marks_data %}
+    <div class="card border-0 shadow-sm rounded-4 mb-4" style="border: 1px solid #e9ecef;">
+        <div class="card-header bg-transparent border-0 py-3">
+            <h5 class="fw-bold mb-0" style="color: #1a1a2e;"><i class="fas fa-list me-2" style="color: #c9a84c;"></i> Marks Summary</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <!-- ✅ No Blue Header -->
+                    <thead style="background: #f8f9fa !important;">
+                        <tr>
+                            <th class="ps-4 py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">#</th>
+                            <th class="py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Course</th>
+                            <th class="py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Obtained Marks</th>
+                            <th class="py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Total Marks</th>
+                            <th class="py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Percentage</th>
+                            <th class="py-3 pe-4" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for data in marks_data %}
+                        <tr>
+                            <td class="ps-4" style="color: #1a1a2e;">{{ loop.index }}</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 30px; height: 30px; background: rgba(201,168,76,0.12);">
+                                        <span class="fw-bold" style="color: #c9a84c; font-size: 0.8rem;">{{ data.course.title[0]|upper }}</span>
+                                    </div>
+                                    <span style="color: #1a1a2e;">{{ data.course.title }}</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="fw-bold" style="color: #1a1a2e;">{{ data.obtained_marks }}</span>
+                            </td>
+                            <td>
+                                <span class="badge px-3 py-2 rounded-pill" style="background: #f8f9fa; color: #1a1a2e; border: 1px solid #e9ecef;">
+                                    {{ data.total_marks }}
+                                </span>
+                            </td>
+                            <td>
+                                <!-- ✅ Gold Percentage Badge - No Green -->
+                                <span class="badge px-3 py-2 rounded-pill" style="background: {% if data.percentage >= 70 %}#c9a84c{% elif data.percentage >= 40 %}#e8c84a{% else %}#b8953a{% endif %}; color: #fff;">
+                                    {{ data.percentage }}%
+                                </span>
+                            </td>
+                            <td class="pe-4">
+                                <!-- ✅ Gold Status Badge - No Green -->
+                                <span class="badge px-3 py-2 rounded-pill" style="background: {% if data.percentage >= 70 %} #c9a84c {% elif data.percentage >= 40 %}#e8c84a{% else %}#b8953a{% endif %}; color: #fff;">
+                                    {{ data.status }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer bg-transparent border-0 py-3">
+            <small style="color: #6c757d;">Showing {{ marks_data|length }} courses</small>
+        </div>
+    </div>
+
+    <!-- Overall Summary -->
+    <div class="card border-0 shadow-sm rounded-4" style="border: 1px solid #e9ecef;">
+        <div class="card-header bg-transparent border-0 py-3">
+            <h5 class="fw-bold mb-0" style="color: #1a1a2e;"><i class="fas fa-chart-pie me-2" style="color: #c9a84c;"></i> Overall Summary</h5>
+        </div>
+        <div class="card-body">
+            <div class="row g-4 text-center">
+                <div class="col-md-3 col-6">
+                    <div class="p-3 rounded-4" style="background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.08);">
+                        <h3 class="fw-bold mb-0" style="color: #1a1a2e;">{{ total_obtained }}</h3>
+                        <p style="color: #6c757d; font-size: 0.8rem; margin-bottom: 0;">Total Obtained Marks</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="p-3 rounded-4" style="background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.08);">
+                        <h3 class="fw-bold mb-0" style="color: #1a1a2e;">{{ total_possible }}</h3>
+                        <p style="color: #6c757d; font-size: 0.8rem; margin-bottom: 0;">Total Marks</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="p-3 rounded-4" style="background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.08);">
+                        <h3 class="fw-bold mb-0" style="color: #c9a84c;">{{ overall_percentage }}%</h3>
+                        <p style="color: #6c757d; font-size: 0.8rem; margin-bottom: 0;">Overall Percentage</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="p-3 rounded-4" style="background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.08);">
+                        <h3 class="fw-bold mb-0">
+                            <!-- ✅ Gold Pass Badge - No Green -->
+                            <span class="badge px-4 py-2 rounded-pill" style="background: {% if overall_percentage >= 70 %}#c9a84c{% elif overall_percentage >= 40 %}#e8c84a{% else %}#b8953a{% endif %}; color: #fff; font-size: 1.2rem;">
+                                {% if overall_percentage >= 70 %}
+                                    ✅ Pass
+                                {% elif overall_percentage >= 40 %}
+                                    ⚠️ Average
+                                {% else %}
+                                    ❌ Fail
+                                {% endif %}
+                            </span>
+                        </h3>
+                        <p style="color: #6c757d; font-size: 0.8rem; margin-bottom: 0;">Overall Status</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="card border-0 shadow-sm rounded-4 text-center py-5" style="border: 1px solid #e9ecef;">
+        <div class="card-body">
+            <i class="fas fa-chart-bar fa-4x d-block mb-3" style="color: #c9a84c; opacity: 0.3;"></i>
+            <h4 class="fw-bold" style="color: #1a1a2e;">No Marks Available</h4>
+            <p style="color: #6c757d;">You haven't completed any assignments or quizzes yet.</p>
+            <a href="{{ url_for('student_courses') }}" class="btn rounded-pill px-4 py-2 mt-2" style="background: #c9a84c; color: #fff; border: none;">
+                <i class="fas fa-book me-1"></i> Browse Courses
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- ✅ Force CSS - No Blue/Green -->
+<style>
+    .table thead {
+        background: #f8f9fa !important;
+    }
+    .table thead th {
+        color: #1a1a2e !important;
+        background: #f8f9fa !important;
+        border-bottom: 2px solid #e9ecef !important;
+    }
+    .table tbody td {
+        color: #1a1a2e !important;
+    }
+    .table tbody tr:hover {
+        background: #f8f9fa !important;
+    }
+    .btn {
+        transition: all 0.3s ease;
+    }
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(201,168,76,0.20);
+    }
+    .rounded-4 { border-radius: 20px !important; }
+    .card-header {
+        background: transparent !important;
+        border-bottom: none !important;
+    }
+    .summary-item {
+        transition: all 0.3s ease;
+    }
+    .summary-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(201,168,76,0.08);
+    }
+</style>
+{% endblock %}

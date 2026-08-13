@@ -1,0 +1,16 @@
+Assignment Submission
+
+Student: Keerthi
+Email: keerthi@gmail.com
+Assignment: Python Assignment 1: Basics
+Course: Python
+Submitted: 2026-07-12 12:26
+
+This is the submitted assignment file.
+
+--- Assignment Content ---
+I have completed this assignment.
+Here is my work.
+
+Thank you,
+Keerthi

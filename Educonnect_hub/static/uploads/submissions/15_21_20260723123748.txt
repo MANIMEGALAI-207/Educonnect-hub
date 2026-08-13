@@ -1,0 +1,16 @@
+Assignment Submission
+
+Student: Vicky
+Email: vicky@gmail.com
+Assignment: React Assignment 5: Router
+Course: React JS - Complete Guide
+Submitted: 2026-07-14 12:55
+
+This is the submitted assignment file.
+
+--- Assignment Content ---
+I have completed this assignment.
+Here is my work.
+
+Thank you,
+Vicky

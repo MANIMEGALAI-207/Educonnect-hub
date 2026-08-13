@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h1 class="display-6 fw-bold text-dark" style="font-family: 'Inter', sans-serif;">
+                <i class="fas fa-percent" style="color: #c9a84c;"></i> Marks Management
+            </h1>
+            <p class="text-muted">View and manage marks for your courses</p>
+        </div>
+        <div>
+            <span class="badge bg-dark px-3 py-2 rounded-pill">
+                <i class="fas fa-book me-1" style="color: #c9a84c;"></i> 
+                {{ courses|length }} Courses
+            </span>
+        </div>
+    </div>
+
+    <!-- Course Cards -->
+    <div class="row g-4">
+        {% for course in courses %}
+        <div class="col-md-4 col-lg-3">
+            <div class="card border-0 shadow-sm rounded-4 h-100 hover-card">
+                <div class="card-body text-center py-4">
+                    <div class="icon-circle bg-gold-soft mx-auto mb-3">
+                        <i class="fas fa-book-open text-gold fs-3"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-1">{{ course.title }}</h5>
+                    <p class="text-muted small mb-3">
+                        <i class="fas fa-users me-1" style="color: #c9a84c;"></i> 
+                        Students: {{ course.enrollments|length }}
+                    </p>
+                    <a href="{{ url_for('trainer_marks_view', course_id=course.id) }}" 
+                       class="btn btn-gold rounded-pill px-4 py-2">
+                        <i class="fas fa-eye me-1"></i> View Marks
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-4 text-center py-5">
+                <div class="card-body">
+                    <i class="fas fa-info-circle fa-4x d-block mb-3" style="color: #c9a84c;"></i>
+                    <h4 class="fw-bold text-dark">No Courses Found</h4>
+                    <p class="text-muted">You don't have any courses to manage marks for.</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .text-gold {
+        color: #c9a84c !important;
+    }
+
+    .bg-gold {
+        background: #c9a84c !important;
+    }
+
+    .bg-gold-soft {
+        background: rgba(201, 168, 76, 0.10) !important;
+    }
+
+    .btn-gold {
+        background: linear-gradient(135deg, #c9a84c, #b8953a);
+        color: #fff;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn-gold:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(201, 168, 76, 0.30);
+        color: #fff;
+    }
+
+    .icon-circle {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+
+    .hover-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+    }
+
+    .hover-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 16px 50px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .rounded-4 {
+        border-radius: 20px !important;
+    }
+
+    .btn-outline-dark {
+        border-color: #e0e0e0;
+        transition: all 0.3s ease;
+    }
+
+    .btn-outline-dark:hover {
+        background: #c9a84c;
+        border-color: #c9a84c;
+        color: #fff;
+    }
+</style>
+{% endblock %}

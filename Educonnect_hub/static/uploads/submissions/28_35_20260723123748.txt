@@ -1,0 +1,16 @@
+Assignment Submission
+
+Student: Pavithra
+Email: pavithra@gmail.com
+Assignment: JS Assignment 2: Functions
+Course: JavaScript Fundamentals
+Submitted: 2026-07-12 12:26
+
+This is the submitted assignment file.
+
+--- Assignment Content ---
+I have completed this assignment.
+Here is my work.
+
+Thank you,
+Pavithra

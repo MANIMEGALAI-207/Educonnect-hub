@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Back Button -->
+    <div class="mb-3">
+        <a href="{{ url_for('student_dashboard') }}" class="btn btn-outline-dark rounded-pill px-4 py-2">
+            <i class="fas fa-arrow-left me-2" style="color: #c9a84c;"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h1 class="display-6 fw-bold text-dark" style="font-family: 'Inter', sans-serif;">
+                <i class="fas fa-book" style="color: #c9a84c;"></i> Browse Courses
+            </h1>
+            <p class="text-muted">Discover and enroll in new courses</p>
+        </div>
+        <div>
+            <span class="badge bg-dark px-3 py-2 rounded-pill">
+                <i class="fas fa-check-circle me-1" style="color: #c9a84c;"></i> 
+                {{ enrolled_courses|length }} Enrolled
+            </span>
+        </div>
+    </div>
+
+    <!-- My Enrolled Courses -->
+    {% if enrolled_courses %}
+    <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden">
+        <div class="card-header bg-white border-0 py-3">
+            <h5 class="fw-bold mb-0"><i class="fas fa-check-circle text-gold me-2"></i> My Enrolled Courses</h5>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                {% for course in enrolled_courses %}
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-4 h-100 hover-card" style="border-left: 4px solid #c9a84c !important;">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="avatar-sm bg-gold-soft rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 36px; height: 36px;">
+                                    <span class="fw-bold text-gold">{{ course.title[0]|upper }}</span>
+                                </div>
+                                <h6 class="fw-bold text-dark mb-0">{{ course.title }}</h6>
+                            </div>
+                            <p class="text-muted small">{{ course.description[:80] }}{% if course.description|length > 80 %}...{% endif %}</p>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <!-- ✅ Gold Badge - No Green -->
+                                <span class="badge px-3 py-1 rounded-pill" style="background: #c9a84c; color: #fff;">
+                                    <i class="fas fa-check-circle me-1"></i> Enrolled
+                                </span>
+                                <a href="{{ url_for('student_course_detail_view', course_id=course.id) }}" 
+                                   class="btn btn-sm btn-gold rounded-pill px-3 py-1">
+                                    <i class="fas fa-eye me-1"></i> View
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Available Courses -->
+    {% if categories %}
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="card-header bg-white border-0 py-3">
+            <h5 class="fw-bold mb-0"><i class="fas fa-book-open text-gold me-2"></i> Available Courses</h5>
+        </div>
+        <div class="card-body">
+            {% for category, courses in categories.items() %}
+                <div class="mb-4">
+                    <h6 class="fw-bold text-dark mb-3">
+                        <i class="fas fa-folder-open me-2" style="color: #c9a84c;"></i> {{ category }}
+                    </h6>
+                    <div class="row g-3">
+                        {% for course in courses %}
+                        <div class="col-md-4">
+                            <div class="card border-0 shadow-sm rounded-4 h-100 hover-card">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <div class="avatar-sm bg-gold-soft rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 36px; height: 36px;">
+                                            <span class="fw-bold text-gold">{{ course.title[0]|upper }}</span>
+                                        </div>
+                                        <h6 class="fw-bold text-dark mb-0">{{ course.title }}</h6>
+                                    </div>
+                                    <p class="text-muted small">{{ course.description[:80] }}{% if course.description|length > 80 %}...{% endif %}</p>
+                                    <div class="d-flex justify-content-between align-items-center mt-2">
+                                        <div>
+                                            <span class="badge bg-light text-dark px-2 py-1 rounded-pill">
+                                                <i class="fas fa-user me-1" style="color: #c9a84c;"></i> {{ course.trainer.name if course.trainer else 'N/A' }}
+                                            </span>
+                                            <span class="badge bg-gold-soft text-gold px-2 py-1 rounded-pill ms-1">
+                                                <i class="fas fa-rupee-sign me-1"></i> {{ course.price }}
+                                            </span>
+                                        </div>
+                                        {% if course.id in enrolled_course_ids %}
+                                            <!-- ✅ Gold Badge - No Green -->
+                                            <span class="badge px-3 py-1 rounded-pill" style="background: #c9a84c; color: #fff;">✅ Enrolled</span>
+                                        {% else %}
+                                            <button class="btn btn-sm btn-gold rounded-pill px-3 py-1 enroll-btn" 
+                                                    data-course-id="{{ course.id }}">
+                                                <i class="fas fa-plus-circle me-1"></i> Enroll
+                                            </button>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% else %}
+    <div class="card border-0 shadow-sm rounded-4 text-center py-5">
+        <div class="card-body">
+            <i class="fas fa-info-circle fa-4x d-block mb-3" style="color: #c9a84c;"></i>
+            <h4 class="fw-bold text-dark">No Courses Available</h4>
+            <p class="text-muted">Check back later for new courses.</p>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    document.querySelectorAll('.enroll-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const courseId = this.dataset.courseId;
+            fetch(`/student/enroll/${courseId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload();
+                } else {
+                    alert(data.message || 'Enrollment failed');
+                }
+            })
+            .catch(error => {
+                alert('Error enrolling in course');
+            });
+        });
+    });
+</script>
+
+<style>
+    .text-gold {
+        color: #c9a84c !important;
+    }
+
+    .bg-gold-soft {
+        background: rgba(201, 168, 76, 0.10) !important;
+    }
+
+    .btn-gold {
+        background: linear-gradient(135deg, #c9a84c, #b8953a);
+        color: #fff;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn-gold:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(201, 168, 76, 0.30);
+        color: #fff;
+    }
+
+    .avatar-sm {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.85rem;
+    }
+
+    .rounded-4 {
+        border-radius: 20px !important;
+    }
+
+    .btn-outline-dark {
+        border-color: #e0e0e0;
+        transition: all 0.3s ease;
+    }
+
+    .btn-outline-dark:hover {
+        background: #c9a84c;
+        border-color: #c9a84c;
+        color: #fff;
+    }
+
+    .hover-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hover-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 50px rgba(0, 0, 0, 0.08) !important;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Trainer Wise Students</h1>
+    
+    {% for data in trainer_data %}
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">{{ data.trainer.name }}</h4>
+            <span class="badge bg-light text-dark float-end mt-1">
+                Total: {{ data.total }}
+            </span>
+        </div>
+        <div class="card-body">
+            {% if data.students %}
+                <ul class="list-group">
+                {% for student in data.students %}
+                    <li class="list-group-item">
+                        <strong>{{ student.name }}</strong><br>
+                        <small class="text-muted">{{ student.email }}</small>
+                    </li>
+                {% endfor %}
+                </ul>
+                <div class="mt-3">
+                    <strong>Total Students: {{ data.total }}</strong>
+                </div>
+            {% else %}
+                <p class="text-muted">No students enrolled yet</p>
+                <strong>Total Students: 0</strong>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

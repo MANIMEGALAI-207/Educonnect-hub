@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Back Button -->
+    <div class="mb-3">
+        <a href="{{ url_for('trainer_dashboard') }}" class="btn rounded-pill px-4 py-2" style="background: #c9a84c; color: #fff; border: none;">
+            <i class="fas fa-arrow-left me-2"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h1 class="fw-bold" style="color: #1a1a2e; font-size: 1.8rem;">
+                <i class="fas fa-tasks" style="color: #c9a84c;"></i> Assignments
+            </h1>
+            <p style="color: #6c757d;">Create and manage course assignments</p>
+        </div>
+        <div>
+            <span class="badge px-4 py-2 rounded-pill" style="background: #c9a84c; color: #fff;">
+                <i class="fas fa-file-alt me-1"></i> 
+                {{ assignments|length }} Total Assignments
+            </span>
+        </div>
+    </div>
+
+    <!-- Create Assignment Button -->
+    <div class="mb-4">
+        <a href="{{ url_for('trainer_assignment_create') }}" class="btn rounded-pill px-4 py-2" style="background: #c9a84c; color: #fff; border: none;">
+            <i class="fas fa-plus me-1"></i> Create New Assignment
+        </a>
+    </div>
+
+    <!-- Assignments Table -->
+    <div class="card border-0 shadow-sm rounded-4" style="border: 1px solid #e9ecef;">
+        <div class="card-header bg-transparent border-0 py-3">
+            <h5 class="fw-bold mb-0" style="color: #1a1a2e;"><i class="fas fa-list me-2" style="color: #c9a84c;"></i> All Assignments</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <!-- ✅ No Blue Header -->
+                    <thead style="background: #f8f9fa !important;">
+                        <tr>
+                            <th class="ps-4 py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">#</th>
+                            <th class="py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Title</th>
+                            <th class="py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Course</th>
+                            <th class="py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Total Marks</th>
+                            <th class="py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Deadline</th>
+                            <th class="py-3 pe-4" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for assignment in assignments %}
+                        <tr>
+                            <td class="ps-4" style="color: #1a1a2e;">{{ loop.index }}</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 30px; height: 30px; background: rgba(201,168,76,0.12);">
+                                        <span class="fw-bold" style="color: #c9a84c; font-size: 0.8rem;">{{ assignment.title[0]|upper }}</span>
+                                    </div>
+                                    <span style="color: #1a1a2e;">{{ assignment.title }}</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge px-3 py-1 rounded-pill" style="background: #f8f9fa; color: #1a1a2e; border: 1px solid #e9ecef;">
+                                    {{ assignment.course.title if assignment.course else 'N/A' }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge px-3 py-2 rounded-pill" style="background: #c9a84c; color: #fff;">
+                                    {{ assignment.total_marks }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge px-3 py-2 rounded-pill" style="background: #f8f9fa; color: #1a1a2e; border: 1px solid #e9ecef;">
+                                    <i class="fas fa-calendar-alt me-1" style="color: #c9a84c;"></i>
+                                    {{ assignment.deadline.strftime('%Y-%m-%d') if assignment.deadline else 'N/A' }}
+                                </span>
+                            </td>
+                            <td class="pe-4">
+                                <div class="d-flex gap-1 flex-wrap">
+                                    <a href="{{ url_for('trainer_assignment_edit', assignment_id=assignment.id) }}" 
+                                       class="btn btn-sm rounded-pill px-3" style="background: #f8f9fa; color: #1a1a2e; border: 1px solid #e9ecef;">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form method="POST" action="{{ url_for('trainer_assignment_delete', assignment_id=assignment.id) }}" 
+                                          style="display:inline;" 
+                                          onsubmit="return confirm('Are you sure you want to delete this assignment?');">
+                                        <button type="submit" class="btn btn-sm rounded-pill px-3" style="background: #dc3545; color: #fff; border: none;">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                    <a href="{{ url_for('trainer_assignment_grade', assignment_id=assignment.id) }}" 
+                                       class="btn btn-sm rounded-pill px-3" style="background: #c9a84c; color: #fff; border: none;">
+                                        <i class="fas fa-check"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-4" style="color: #6c757d;">No assignments found</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer bg-transparent border-0 py-3">
+            <small style="color: #6c757d;">Showing {{ assignments|length }} assignments</small>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ Force CSS - No Blue -->
+<style>
+    .btn {
+        transition: all 0.3s ease;
+    }
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(201,168,76,0.20);
+    }
+    .rounded-4 { border-radius: 20px !important; }
+    .table thead {
+        background: #f8f9fa !important;
+    }
+    .table thead th {
+        color: #1a1a2e !important;
+        background: #f8f9fa !important;
+        border-bottom: 2px solid #e9ecef !important;
+    }
+    .table tbody td {
+        color: #1a1a2e !important;
+    }
+    .table tbody tr:hover {
+        background: #f8f9fa !important;
+    }
+    .card-header {
+        background: transparent !important;
+        border-bottom: none !important;
+    }
+</style>
+{% endblock %}

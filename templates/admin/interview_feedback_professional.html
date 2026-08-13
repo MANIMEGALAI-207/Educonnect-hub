@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}Interview Feedback{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg rounded-4" style="border: 1px solid #f0e8d8;">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" 
+                             style="width: 70px; height: 70px; background: linear-gradient(135deg, #c9a84c, #b8953a);">
+                            <i class="fas fa-edit fa-2x" style="color: #fff;"></i>
+                        </div>
+                        <h3 class="fw-bold" style="color: #1a1a2e;">Interview Feedback</h3>
+                        <p style="color: #7a6a5a;">
+                            Trainer: <strong>{{ trainer.name }}</strong>
+                            {% if interview %}
+                            <span class="badge rounded-pill ms-2" style="background: 
+                                {% if interview.status == 'scheduled' %}#ffc107
+                                {% elif interview.status == 'completed' %}#28a745
+                                {% else %}#dc3545{% endif %}; color: #fff;">
+                                {{ interview.status|title }}
+                            </span>
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    {% if interview %}
+                    <!-- Interview Info -->
+                    <div class="card mb-4" style="background: #f8f0e0; border: 1px solid #f0e8d8;">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-6">
+                                    <small style="color: #7a6a5a;">Date</small>
+                                    <p class="fw-bold" style="color: #1a1a2e;">
+                                        {{ interview.interview_date.strftime('%B %d, %Y at %I:%M %p') }}
+                                    </p>
+                                </div>
+                                <div class="col-6">
+                                    <small style="color: #7a6a5a;">Mode</small>
+                                    <p class="fw-bold" style="color: #1a1a2e;">{{ interview.interview_mode|title }}</p>
+                                </div>
+                                {% if interview.meeting_link %}
+                                <div class="col-12">
+                                    <small style="color: #7a6a5a;">Meeting Link</small>
+                                    <p class="fw-bold" style="color: #1a1a2e;">
+                                        <a href="{{ interview.meeting_link }}" target="_blank" style="color: #c9a84c;">
+                                            {{ interview.meeting_link }}
+                                        </a>
+                                    </p>
+                                </div>
+                                {% endif %}
+                                {% if interview.location %}
+                                <div class="col-12">
+                                    <small style="color: #7a6a5a;">Location</small>
+                                    <p class="fw-bold" style="color: #1a1a2e;">{{ interview.location }}</p>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <form method="POST">
+                        <!-- Scores -->
+                        <h5 class="fw-bold mb-3" style="color: #1a1a2e;">
+                            <i class="fas fa-star" style="color: #c9a84c;"></i> Scores (0-10)
+                        </h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold" style="color: #4a3a2a;">
+                                    Technical Skills *
+                                </label>
+                                <input type="number" name="technical_score" class="form-control form-control-lg" 
+                                       step="0.5" min="0" max="10" required
+                                       value="{{ interview.technical_skill_score if interview else '' }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold" style="color: #4a3a2a;">
+                                    Communication *
+                                </label>
+                                <input type="number" name="communication_score" class="form-control form-control-lg" 
+                                       step="0.5" min="0" max="10" required
+                                       value="{{ interview.communication_score if interview else '' }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold" style="color: #4a3a2a;">
+                                    Teaching Ability *
+                                </label>
+                                <input type="number" name="teaching_score" class="form-control form-control-lg" 
+                                       step="0.5" min="0" max="10" required
+                                       value="{{ interview.teaching_ability_score if interview else '' }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold" style="color: #4a3a2a;">
+                                    Subject Expertise *
+                                </label>
+                                <input type="number" name="subject_score" class="form-control form-control-lg" 
+                                       step="0.5" min="0" max="10" required
+                                       value="{{ interview.subject_matter_expertise if interview else '' }}">
+                            </div>
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label fw-bold" style="color: #4a3a2a;">
+                                    Problem Solving *
+                                </label>
+                                <input type="number" name="problem_score" class="form-control form-control-lg" 
+                                       step="0.5" min="0" max="10" required
+                                       value="{{ interview.problem_solving_score if interview else '' }}">
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- Feedback -->
+                        <h5 class="fw-bold mb-3" style="color: #1a1a2e;">
+                            <i class="fas fa-comment" style="color: #c9a84c;"></i> Feedback
+                        </h5>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" style="color: #4a3a2a;">
+                                <i class="fas fa-thumbs-up me-2" style="color: #c9a84c;"></i> Key Strengths *
+                            </label>
+                            <textarea name="strengths" class="form-control" rows="3" required>{{ interview.strengths if interview else '' }}</textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" style="color: #4a3a2a;">
+                                <i class="fas fa-thumbs-down me-2" style="color: #c9a84c;"></i> Areas for Improvement *
+                            </label>
+                            <textarea name="improvements" class="form-control" rows="3" required>{{ interview.areas_of_improvement if interview else '' }}</textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" style="color: #4a3a2a;">
+                                <i class="fas fa-comment-dots me-2" style="color: #c9a84c;"></i> Detailed Feedback *
+                            </label>
+                            <textarea name="feedback" class="form-control" rows="4" required>{{ interview.detailed_feedback if interview else '' }}</textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" style="color: #4a3a2a;">
+                                <i class="fas fa-sticky-note me-2" style="color: #c9a84c;"></i> Interviewer Notes
+                            </label>
+                            <textarea name="interviewer_notes" class="form-control" rows="3">{{ interview.interviewer_notes if interview else '' }}</textarea>
+                        </div>
+
+                        <hr>
+
+                        <!-- Decision -->
+                        <h5 class="fw-bold mb-3" style="color: #1a1a2e;">
+                            <i class="fas fa-gavel" style="color: #c9a84c;"></i> Decision
+                        </h5>
+                        <div class="mb-3 form-check form-switch">
+                            <input type="checkbox" name="is_selected" class="form-check-input" 
+                                   id="is_selected" style="width: 50px; height: 25px;"
+                                   {% if interview and interview.is_selected %}checked{% endif %}>
+                            <label class="form-check-label fw-bold" for="is_selected" style="color: #1a1a2e;">
+                                <i class="fas fa-check-circle me-2" style="color: #28a745;"></i> Select this Trainer
+                            </label>
+                        </div>
+
+                        <div class="mb-3" id="selection_comment_div">
+                            <label class="form-label fw-bold" style="color: #4a3a2a;">
+                                <i class="fas fa-sticky-note me-2" style="color: #c9a84c;"></i> Selection Comment
+                            </label>
+                            <textarea name="selection_comment" class="form-control" rows="2">{{ interview.selection_comment if interview else '' }}</textarea>
+                        </div>
+
+                        <div class="mb-3" id="rejection_reason_div">
+                            <label class="form-label fw-bold" style="color: #4a3a2a;">
+                                <i class="fas fa-exclamation-triangle me-2" style="color: #dc3545;"></i> Rejection Reason
+                            </label>
+                            <textarea name="rejection_reason" class="form-control" rows="2">{{ interview.rejection_reason if interview else '' }}</textarea>
+                            <small class="text-muted">Provide constructive feedback for rejected candidates</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-lg w-100 rounded-pill fw-bold py-3" 
+                                style="background: linear-gradient(135deg, #c9a84c, #b8953a); color: #fff; border: none;">
+                            <i class="fas fa-paper-plane me-2"></i> Submit Feedback
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Show/hide rejection reason based on selection
+document.getElementById('is_selected').addEventListener('change', function() {
+    const rejectionDiv = document.getElementById('rejection_reason_div');
+    const selectionDiv = document.getElementById('selection_comment_div');
+    
+    if (this.checked) {
+        rejectionDiv.style.display = 'none';
+        selectionDiv.style.display = 'block';
+    } else {
+        rejectionDiv.style.display = 'block';
+        selectionDiv.style.display = 'none';
+    }
+});
+
+// Trigger on load
+document.getElementById('is_selected').dispatchEvent(new Event('change'));
+</script>
+{% endblock %}

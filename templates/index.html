@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect Hub - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ============ GLOBAL STYLES ============ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+            background: #fafaf8;
+            scroll-behavior: smooth;
+        }
+
+        /* ============ NAVBAR - PREMIUM ============ */
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(20px);
+            padding: 14px 0;
+            box-shadow: 0 1px 40px rgba(0, 0, 0, 0.04);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .navbar-custom .navbar-brand {
+            color: #1a1a2e !important;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar-custom .navbar-brand i {
+            color: #c9a84c;
+            margin-right: 10px;
+            background: rgba(201, 168, 76, 0.12);
+            padding: 8px;
+            border-radius: 10px;
+        }
+
+        .navbar-custom .navbar-brand span {
+            color: #c9a84c;
+        }
+
+        .navbar-custom .nav-link {
+            color: #4a4a5a !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin: 0 4px;
+            padding: 8px 20px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: #c9a84c !important;
+            background: rgba(201, 168, 76, 0.08);
+            transform: translateY(-1px);
+        }
+
+        .btn-login {
+            background: #1a1a2e !important;
+            color: #fff !important;
+            border: none;
+            padding: 10px 32px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-login:hover {
+            background: #2d2d4a !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(26, 26, 46, 0.25);
+        }
+
+        .btn-register {
+            background: #c9a84c !important;
+            color: #fff !important;
+            border: none;
+            padding: 10px 32px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-register:hover {
+            background: #b8953a !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(201, 168, 76, 0.35);
+        }
+
+        /* ============ HERO SECTION - WARM & RICH ============ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(160deg, #f8f6f0 0%, #efece4 50%, #e5e0d6 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -15%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(201, 168, 76, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulseGlow 10s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -35%;
+            left: -15%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(180, 130, 70, 0.04) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulseGlow 12s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.15); opacity: 1; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 900px;
+        }
+
+        .hero-content .badge {
+            background: rgba(201, 168, 76, 0.12);
+            color: #c9a84c;
+            padding: 10px 28px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            display: inline-block;
+            margin-bottom: 28px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero-content .badge i {
+            margin-right: 6px;
+        }
+
+        .hero-content h1 {
+            color: #1a1a2e;
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.05;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content h1 .highlight {
+            background: linear-gradient(135deg, #c9a84c, #b8953a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .hero-content p {
+            color: #5a5a6a;
+            font-size: 1.2rem;
+            max-width: 620px;
+            margin: 0 auto 36px;
+            line-height: 1.8;
+            font-weight: 400;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .hero-content .btn-hero {
+            background: linear-gradient(135deg, #c9a84c, #b8953a);
+            color: #fff;
+            border: none;
+            padding: 18px 48px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 0 12px;
+            animation: fadeInUp 1.4s ease;
+            display: inline-block;
+            box-shadow: 0 4px 25px rgba(201, 168, 76, 0.30);
+            letter-spacing: 0.3px;
+        }
+
+        .hero-content .btn-hero:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 45px rgba(201, 168, 76, 0.40);
+        }
+
+        .hero-content .btn-hero-outline {
+            background: transparent;
+            color: #1a1a2e;
+            border: 2px solid #d4c9b8;
+            padding: 18px 48px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 0 12px;
+            animation: fadeInUp 1.6s ease;
+            display: inline-block;
+            letter-spacing: 0.3px;
+        }
+
+        .hero-content .btn-hero-outline:hover {
+            border-color: #c9a84c;
+            color: #c9a84c;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 35px rgba(201, 168, 76, 0.12);
+        }
+
+        /* Floating Icons - Gold Tone */
+        .floating-icon {
+            position: absolute;
+            color: rgba(201, 168, 76, 0.06);
+            font-size: 4rem;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .floating-icon:nth-child(1) { top: 10%; left: 3%; animation-delay: 0s; font-size: 4.5rem; }
+        .floating-icon:nth-child(2) { top: 15%; right: 4%; animation-delay: 2.5s; font-size: 3.5rem; }
+        .floating-icon:nth-child(3) { bottom: 20%; left: 5%; animation-delay: 4.5s; font-size: 4rem; }
+        .floating-icon:nth-child(4) { bottom: 15%; right: 3%; animation-delay: 1.5s; font-size: 4.5rem; }
+        .floating-icon:nth-child(5) { top: 45%; left: 1.5%; animation-delay: 3.5s; font-size: 2.8rem; }
+        .floating-icon:nth-child(6) { top: 40%; right: 1.5%; animation-delay: 5.5s; font-size: 2.8rem; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(6deg); }
+        }
+
+        /* ============ FEATURES SECTION ============ */
+        .features {
+            padding: 100px 0 80px;
+            background: #ffffff;
+            position: relative;
+        }
+
+        .features .section-title h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #1a1a2e;
+        }
+
+        .features .section-title h2 .highlight {
+            background: linear-gradient(135deg, #c9a84c, #b8953a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .features .section-title p {
+            color: #7a7a8a;
+            font-size: 1.1rem;
+            margin-top: 8px;
+        }
+
+        .feature-card {
+            background: #fafaf8;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            border: 1px solid #efede8;
+            position: relative;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.06);
+            border-color: rgba(201, 168, 76, 0.20);
+            background: #ffffff;
+        }
+
+        .feature-card .icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, rgba(201, 168, 76, 0.10), rgba(184, 149, 58, 0.05));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: #c9a84c;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .icon {
+            background: linear-gradient(135deg, #c9a84c, #b8953a);
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        .feature-card h5 {
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .feature-card p {
+            color: #7a7a8a;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ============ STATS SECTION - RICH DARK ============ */
+        .stats {
+            padding: 80px 0;
+            background: #1a1a2e;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201, 168, 76, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .stats .stat-item {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stats .stat-item h3 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c9a84c, #e8c84a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stats .stat-item p {
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 1rem;
+            margin-top: 4px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        /* ============ ANIMATIONS ============ */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 3.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+                padding: 0 10px;
+            }
+
+            .hero-content .btn-hero,
+            .hero-content .btn-hero-outline {
+                display: block;
+                width: 100%;
+                margin: 10px 0;
+            }
+
+            .stats .stat-item h3 {
+                font-size: 2.2rem;
+            }
+
+            .features .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .navbar-custom .navbar-brand {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-content .badge {
+                font-size: 0.7rem;
+                padding: 6px 16px;
+            }
+
+            .feature-card {
+                padding: 24px 16px;
+            }
+        }
+
+        /* ============ FOOTER - RICH DARK ============ */
+        .footer {
+            background: #1a1a2e;
+            color: rgba(255, 255, 255, 0.75);
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .footer h5 {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.45);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: #c9a84c;
+        }
+
+        .footer .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 0.95rem;
+        }
+
+        .footer .contact-item i {
+            color: #c9a84c;
+            width: 20px;
+            font-size: 1rem;
+        }
+
+        .footer .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding-top: 24px;
+            margin-top: 24px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        .footer .copyright a {
+            color: #c9a84c;
+        }
+
+        .footer .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 8px;
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .footer .social-links a:hover {
+            background: #c9a84c;
+            color: #1a1a2e;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ NAVBAR ============ -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-graduation-cap"></i> EduConnect<span>Hub</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    {% if current_user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="/logout">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="/login">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/register">
+                                <i class="fas fa-user-plus"></i> Register
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ HERO SECTION ============ -->
+    <section class="hero" id="home">
+        <div class="floating-icon"><i class="fas fa-book-open"></i></div>
+        <div class="floating-icon"><i class="fas fa-laptop-code"></i></div>
+        <div class="floating-icon"><i class="fas fa-users"></i></div>
+        <div class="floating-icon"><i class="fas fa-certificate"></i></div>
+        <div class="floating-icon"><i class="fas fa-video"></i></div>
+        <div class="floating-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+
+        <div class="hero-content">
+            <span class="badge"><i class="fas fa-sparkles"></i> Welcome to the Future of Learning</span>
+            <h1>Welcome to <span class="highlight">EduConnect Hub</span></h1>
+            <p>Your premier platform for online learning and teaching. Connect with expert trainers, access quality courses, and advance your career.</p>
+
+            {% if current_user.is_authenticated %}
+                {% if current_user.role == 'admin' %}
+                    <a href="{{ url_for('admin_dashboard') }}" class="btn-hero">
+                        <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+                    </a>
+                {% elif current_user.role == 'trainer' %}
+                    <a href="{{ url_for('trainer_dashboard') }}" class="btn-hero">
+                        <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+                    </a>
+                {% elif current_user.role == 'student' %}
+                    <a href="{{ url_for('student_dashboard') }}" class="btn-hero">
+                        <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+                    </a>
+                {% endif %}
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn-hero">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+                <a href="{{ url_for('register') }}" class="btn-hero-outline">
+                    <i class="fas fa-user-plus"></i> Register
+                </a>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- ============ FEATURES SECTION ============ -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title text-center mb-5">
+                <h2>Why Choose <span class="highlight">EduConnect Hub</span>?</h2>
+                <p class="text-muted">Learn from industry experts and take your skills to the next level</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <h5>Expert Trainers</h5>
+                        <p>Learn from industry professionals with years of experience in their fields.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="icon"><i class="fas fa-certificate"></i></div>
+                        <h5>Certificates</h5>
+                        <p>Earn certificates upon course completion to showcase your skills.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="icon"><i class="fas fa-video"></i></div>
+                        <h5>Live Sessions</h5>
+                        <p>Join interactive live classes and get real-time feedback from trainers.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="icon"><i class="fas fa-tasks"></i></div>
+                        <h5>Assignments & Quizzes</h5>
+                        <p>Test your knowledge with assignments and quizzes designed to reinforce learning.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="icon"><i class="fas fa-users"></i></div>
+                        <h5>Community Learning</h5>
+                        <p>Connect with fellow learners and share knowledge in a collaborative environment.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="icon"><i class="fas fa-mobile-alt"></i></div>
+                        <h5>Learn Anywhere</h5>
+                        <p>Access courses from any device, anytime, and learn at your own pace.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ STATS SECTION ============ -->
+    <section class="stats">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <h3>24+</h3>
+                        <p>Active Students</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <h3>6+</h3>
+                        <p>Expert Trainers</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <h3>6+</h3>
+                        <p>Courses</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <h3>100%</h3>
+                        <p>Satisfaction Rate</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="fas fa-graduation-cap" style="color:#c9a84c;"></i> EduConnect Hub</h5>
+                    <p style="color: rgba(255,255,255,0.4); font-size: 0.95rem; line-height: 1.8;">Your premier platform for online learning and teaching. Empowering learners worldwide.</p>
+                    
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled" style="line-height: 2.4;">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        {% if not current_user.is_authenticated %}
+                            <li><a href="/login">Login</a></li>
+                            <li><a href="/register">Register</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contact</h5>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>manimegalaii2005@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 8015047743</span>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 <a href="#">EduConnect Hub</a>. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

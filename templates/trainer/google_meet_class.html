@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}Google Meet - {{ course.title }}{% endblock %}
+{% block extra_css %}
+<style>
+    .meet-container {
+        background: linear-gradient(135deg, #4285f4 0%, #34a853 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        margin-top: 20px;
+    }
+    .meet-container h2 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+    .meet-container .btn-meet {
+        padding: 15px 50px;
+        font-size: 1.5rem;
+        border-radius: 50px;
+        background: #ffffff;
+        color: #4285f4;
+        border: none;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .meet-container .btn-meet:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .meet-container .btn-copy {
+        padding: 10px 30px;
+        font-size: 1rem;
+        border-radius: 50px;
+        background: #fbbc04;
+        color: #333;
+        border: none;
+        margin-top: 10px;
+    }
+    .meet-info {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+        color: #333;
+        text-align: left;
+    }
+    .meet-info code {
+        background: #e9ecef;
+        padding: 5px 10px;
+        border-radius: 5px;
+        word-break: break-all;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <div class="meet-container">
+        <h2><i class="fab fa-google"></i> Google Meet Live Class</h2>
+        <p><strong>Course:</strong> {{ course.title }}</p>
+        <p><strong>Topic:</strong> {{ session.topic }}</p>
+        <p><strong>Batch:</strong> {{ batch.batch_name }}</p>
+        
+        <a href="{{ google_link }}" target="_blank" class="btn-meet">
+            <i class="fab fa-google"></i> 🚀 Open Google Meet
+        </a>
+        <br>
+        <button class="btn-copy" onclick="copyLink()">
+            <i class="fas fa-copy"></i> Copy Meeting Link
+        </button>
+    </div>
+
+    <div class="meet-info">
+        <h5><i class="fas fa-info-circle"></i> Instructions:</h5>
+        <ol>
+            <li>Click <strong>"Open Google Meet"</strong> button above</li>
+            <li>In Google Meet, click <strong>"New Meeting"</strong> → <strong>"Start an instant meeting"</strong></li>
+            <li>Click the <strong>"Copy joining info"</strong> button in the meeting</li>
+            <li>Share the copied link with your students</li>
+            <li>Students click the link to join the class</li>
+        </ol>
+        <hr>
+        <p><strong>🔗 Meeting Link:</strong></p>
+        <code id="classLink">{{ google_link }}</code>
+        <br><br>
+        <button class="btn btn-sm btn-primary" onclick="copyLink()">
+            <i class="fas fa-copy"></i> Copy Link
+        </button>
+        <button class="btn btn-sm btn-success" onclick="shareWhatsApp()">
+            <i class="fab fa-whatsapp"></i> Share on WhatsApp
+        </button>
+        <button class="btn btn-sm btn-info" onclick="shareTelegram()">
+            <i class="fab fa-telegram"></i> Share on Telegram
+        </button>
+        <a href="{{ url_for('trainer_dashboard') }}" class="btn btn-sm btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Share Buttons -->
+    <div class="text-center mt-3">
+        <h5>📤 Share with Students</h5>
+        <div class="btn-group">
+            <a href="https://wa.me/?text=Join%20my%20live%20class!%0A%0A{{ google_link }}" 
+               target="_blank" class="btn btn-success">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+            <a href="https://t.me/share/url?url={{ google_link }}&text=Join%20my%20live%20class!" 
+               target="_blank" class="btn btn-info">
+                <i class="fab fa-telegram"></i> Telegram
+            </a>
+            <a href="mailto:?subject=Join Live Class&body=Join my live class!%0A%0A{{ google_link }}" 
+               target="_blank" class="btn btn-primary">
+                <i class="fas fa-envelope"></i> Email
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+function copyLink() {
+    const link = document.getElementById('classLink').textContent;
+    navigator.clipboard.writeText(link).then(() => {
+        alert('✅ Meeting link copied!\n\nShare with your students.');
+    }).catch(() => {
+        const textArea = document.createElement('textarea');
+        textArea.value = link;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        alert('✅ Meeting link copied!');
+    });
+}
+
+function shareWhatsApp() {
+    const link = document.getElementById('classLink').textContent;
+    window.open(`https://wa.me/?text=Join%20my%20live%20class!%0A%0A${encodeURIComponent(link)}`, '_blank');
+}
+
+function shareTelegram() {
+    const link = document.getElementById('classLink').textContent;
+    window.open(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=Join%20my%20live%20class!`, '_blank');
+}
+</script>
+
+{% endblock %}

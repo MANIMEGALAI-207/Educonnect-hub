@@ -1,0 +1,16 @@
+Assignment Submission
+
+Student: Jenifer
+Email: jenifer@gmail.com
+Assignment: Node.js Assignment 5: Authentication
+Course: Node.js Backend Development
+Submitted: 2026-07-13 12:55
+
+This is the submitted assignment file.
+
+--- Assignment Content ---
+I have completed this assignment.
+Here is my work.
+
+Thank you,
+Jenifer

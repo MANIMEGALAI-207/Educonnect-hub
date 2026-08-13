@@ -1,0 +1,16 @@
+Assignment Submission
+
+Student: Asina
+Email: asina@gmail.com
+Assignment: JS Assignment 4: ES6
+Course: JavaScript Fundamentals
+Submitted: 2026-07-14 12:55
+
+This is the submitted assignment file.
+
+--- Assignment Content ---
+I have completed this assignment.
+Here is my work.
+
+Thank you,
+Asina

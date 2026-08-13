@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}My Certificates{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="fw-bold" style="color: #1a1a2e;">
+        <i class="fas fa-certificate" style="color: #c9a84c;"></i> My Certificates
+    </h2>
+    <p style="color: #7a6a5a;">Track your certificate requests and download approved certificates.</p>
+
+    <div class="row g-4 mt-3">
+        {% for cert in certificates %}
+        <div class="col-md-6">
+            <div class="card-premium p-4">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h5 class="fw-bold" style="color: #1a1a2e;">{{ cert.course.title }}</h5>
+                        <p style="color: #7a6a5a; font-size: 0.9rem;">
+                            <i class="fas fa-calendar-alt me-2"></i> Requested: {{ cert.created_at.strftime('%b %d, %Y') }}
+                        </p>
+                        <p style="color: #7a6a5a; font-size: 0.9rem;">
+                            <i class="fas fa-hashtag me-2"></i> {{ cert.certificate_number }}
+                        </p>
+                    </div>
+                    <div>
+                        {% if cert.status == 'pending' %}
+                            <span class="badge-premium warning">⏳ Pending</span>
+                        {% elif cert.status == 'approved' %}
+                            <span class="badge-premium success">✅ Approved</span>
+                        {% elif cert.status == 'sent' %}
+                            <span class="badge-premium" style="background: #17a2b8; color: #fff;">📨 Sent</span>
+                        {% elif cert.status == 'rejected' %}
+                            <span class="badge-premium danger">❌ Rejected</span>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                {% if cert.status == 'sent' %}
+                    <div class="mt-3">
+                        <a href="{{ cert.file_url }}" target="_blank" class="btn-gold">
+                            <i class="fas fa-download me-2"></i> Download Certificate
+                        </a>
+                    </div>
+                {% elif cert.status == 'rejected' and cert.admin_notes %}
+                    <div class="mt-3 p-3" style="background: #f8f6f0; border-radius: 12px;">
+                        <small style="color: #dc3545;">
+                            <i class="fas fa-info-circle me-1"></i> Reason: {{ cert.admin_notes }}
+                        </small>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+            <div class="empty-state">
+                <i class="fas fa-certificate"></i>
+                <h5>No Certificates Yet</h5>
+                <p>Complete a course and request your certificate.</p>
+                <a href="{{ url_for('student_courses') }}" class="btn-gold mt-2">
+                    <i class="fas fa-search me-2"></i> Browse Courses
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .card-premium {
+        background: #fff;
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        transition: all 0.4s ease;
+    }
+    .card-premium:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+    }
+    .badge-premium {
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.8rem;
+    }
+    .badge-premium.warning { background: #ffc107; color: #1a1a2e; }
+    .badge-premium.success { background: #28a745; color: #fff; }
+    .badge-premium.danger { background: #dc3545; color: #fff; }
+    .btn-gold {
+        background: linear-gradient(135deg, #c9a84c, #b8953a);
+        color: #fff;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+    }
+    .btn-gold:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(201, 168, 76, 0.35);
+        color: #fff;
+    }
+    .empty-state {
+        text-align: center;
+        padding: 50px 20px;
+    }
+    .empty-state i {
+        font-size: 4rem;
+        color: #d0c8b8;
+        margin-bottom: 16px;
+    }
+    .empty-state h5 {
+        color: #4a3a2a;
+        font-weight: 700;
+    }
+    .empty-state p {
+        color: #aaa090;
+    }
+</style>
+{% endblock %}

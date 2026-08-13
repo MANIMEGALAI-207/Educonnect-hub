@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Back Button -->
+    <div class="mb-3">
+        <a href="{{ url_for('trainer_quizzes') }}" class="btn btn-outline-dark rounded-pill px-4 py-2">
+            <i class="fas fa-arrow-left me-2" style="color: #c9a84c;"></i> Back
+        </a>
+    </div>
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h1 class="display-6 fw-bold text-dark" style="font-family: 'Inter', sans-serif;">
+                <i class="fas fa-plus-circle" style="color: #c9a84c;"></i> Create New Quiz
+            </h1>
+            <p class="text-muted">Create a new quiz with multiple choice questions</p>
+        </div>
+        <div>
+            <span class="badge bg-dark px-3 py-2 rounded-pill">
+                <i class="fas fa-file-alt me-1" style="color: #c9a84c;"></i> New Quiz
+            </span>
+        </div>
+    </div>
+
+    <form method="POST">
+        <!-- Quiz Details Card -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden">
+            <div class="card-header bg-white border-0 py-3">
+                <h5 class="fw-bold mb-0"><i class="fas fa-info-circle text-gold me-2"></i> Quiz Details</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Course</label>
+                        <select class="form-select form-select-lg rounded-pill" name="course_id" required>
+                            <option value="">Select Course</option>
+                            {% for course in courses %}
+                                <option value="{{ course.id }}">{{ course.title }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Quiz Title</label>
+                        <input type="text" class="form-control form-control-lg rounded-pill" name="title" placeholder="Enter quiz title" required>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label fw-semibold">Description</label>
+                        <textarea class="form-control rounded-4" name="description" rows="2" placeholder="Quiz description" style="border: 2px solid #edebe6; background: #fafaf8;"></textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Total Marks</label>
+                        <div class="input-group">
+                            <input type="number" class="form-control form-control-lg rounded-start-pill" name="total_marks" value="100" required>
+                            <span class="input-group-text rounded-end-pill bg-gold-soft text-gold fw-bold">marks</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Duration (minutes)</label>
+                        <div class="input-group">
+                            <input type="number" class="form-control form-control-lg rounded-start-pill" name="duration" value="30" required>
+                            <span class="input-group-text rounded-end-pill bg-gold-soft text-gold fw-bold">min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Questions Section -->
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold mb-0"><i class="fas fa-list text-gold me-2"></i> Questions</h5>
+                <button type="button" class="btn btn-gold rounded-pill px-4 py-1" onclick="addQuestion()">
+                    <i class="fas fa-plus me-1"></i> Add Question
+                </button>
+            </div>
+            <div class="card-body" id="questions-container">
+                <!-- Question 1 -->
+                <div class="question-item border p-3 mb-3 rounded-4" style="border-color: #edebe6 !important; background: #fafaf8;">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="fw-bold text-gold mb-0">Question 1</h6>
+                        <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="removeQuestion(this)">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label fw-semibold">Question</label>
+                        <input type="text" class="form-control rounded-pill" name="question[]" placeholder="Enter question" required style="border: 2px solid #edebe6; background: #ffffff;">
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Option A</label>
+                            <input type="text" class="form-control rounded-pill" name="option_a[]" placeholder="Option A" required style="border: 2px solid #edebe6; background: #ffffff;">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Option B</label>
+                            <input type="text" class="form-control rounded-pill" name="option_b[]" placeholder="Option B" required style="border: 2px solid #edebe6; background: #ffffff;">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Option C</label>
+                            <input type="text" class="form-control rounded-pill" name="option_c[]" placeholder="Option C" style="border: 2px solid #edebe6; background: #ffffff;">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Option D</label>
+                            <input type="text" class="form-control rounded-pill" name="option_d[]" placeholder="Option D" style="border: 2px solid #edebe6; background: #ffffff;">
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <label class="form-label fw-semibold">Correct Answer</label>
+                        <select class="form-select rounded-pill" name="answer[]" required style="border: 2px solid #edebe6; background: #ffffff;">
+                            <option value="">Select Correct Answer</option>
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="D">D</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-4 d-flex gap-2 flex-wrap">
+            <button type="submit" class="btn btn-gold rounded-pill px-5 py-2 fw-bold">
+                <i class="fas fa-save me-1"></i> Create Quiz
+            </button>
+            <a href="{{ url_for('trainer_quizzes') }}" class="btn btn-outline-dark rounded-pill px-5 py-2">
+                <i class="fas fa-times me-1"></i> Cancel
+            </a>
+        </div>
+    </form>
+</div>
+
+<script>
+    let questionCount = document.querySelectorAll('.question-item').length || 0;
+    
+    function addQuestion() {
+        questionCount = document.querySelectorAll('.question-item').length;
+        questionCount++;
+        const container = document.getElementById('questions-container');
+        const questionHTML = `
+            <div class="question-item border p-3 mb-3 rounded-4" style="border-color: #edebe6 !important; background: #fafaf8;">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="fw-bold text-gold mb-0">Question ${questionCount}</h6>
+                    <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="removeQuestion(this)">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label fw-semibold">Question</label>
+                    <input type="text" class="form-control rounded-pill" name="question[]" placeholder="Enter question" required style="border: 2px solid #edebe6; background: #ffffff;">
+                </div>
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Option A</label>
+                        <input type="text" class="form-control rounded-pill" name="option_a[]" placeholder="Option A" required style="border: 2px solid #edebe6; background: #ffffff;">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Option B</label>
+                        <input type="text" class="form-control rounded-pill" name="option_b[]" placeholder="Option B" required style="border: 2px solid #edebe6; background: #ffffff;">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Option C</label>
+                        <input type="text" class="form-control rounded-pill" name="option_c[]" placeholder="Option C" style="border: 2px solid #edebe6; background: #ffffff;">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Option D</label>
+                        <input type="text" class="form-control rounded-pill" name="option_d[]" placeholder="Option D" style="border: 2px solid #edebe6; background: #ffffff;">
+                    </div>
+                </div>
+                <div class="mt-2">
+                    <label class="form-label fw-semibold">Correct Answer</label>
+                    <select class="form-select rounded-pill" name="answer[]" required style="border: 2px solid #edebe6; background: #ffffff;">
+                        <option value="">Select Correct Answer</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                    </select>
+                </div>
+            </div>
+        `;
+        container.insertAdjacentHTML('beforeend', questionHTML);
+    }
+    
+    function removeQuestion(button) {
+        const questionItem = button.closest('.question-item');
+        const totalQuestions = document.querySelectorAll('.question-item').length;
+        if (totalQuestions > 1) {
+            questionItem.remove();
+            // Re-number questions
+            document.querySelectorAll('.question-item h6').forEach((h6, index) => {
+                h6.textContent = `Question ${index + 1}`;
+            });
+        } else {
+            alert('You must have at least one question!');
+        }
+    }
+</script>
+
+<style>
+    .text-gold {
+        color: #c9a84c !important;
+    }
+
+    .bg-gold-soft {
+        background: rgba(201, 168, 76, 0.10) !important;
+    }
+
+    .btn-gold {
+        background: linear-gradient(135deg, #c9a84c, #b8953a);
+        color: #fff;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn-gold:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(201, 168, 76, 0.30);
+        color: #fff;
+    }
+
+    .form-control, .form-select {
+        border: 2px solid #edebe6;
+        background: #fafaf8;
+        transition: all 0.3s ease;
+        padding: 10px 18px;
+        font-size: 0.95rem;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #c9a84c;
+        box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.08);
+        background: #ffffff;
+    }
+
+    .form-control-lg, .form-select-lg {
+        padding: 14px 22px;
+        font-size: 1rem;
+    }
+
+    .input-group-text {
+        border: 2px solid #edebe6;
+        background: #fafaf8;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+    .rounded-4 {
+        border-radius: 20px !important;
+    }
+
+    .btn-outline-dark {
+        border-color: #e0e0e0;
+        transition: all 0.3s ease;
+    }
+
+    .btn-outline-dark:hover {
+        background: #c9a84c;
+        border-color: #c9a84c;
+        color: #fff;
+    }
+
+    .btn-outline-dark:hover i {
+        color: #fff !important;
+    }
+
+    .question-item {
+        transition: all 0.3s ease;
+    }
+
+    .question-item:hover {
+        border-color: #c9a84c !important;
+        box-shadow: 0 4px 20px rgba(201, 168, 76, 0.06);
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Back Button -->
+    <div class="mb-3">
+        <a href="{{ url_for('admin_users') }}" class="btn rounded-pill px-4 py-2" style="background: #c9a84c; color: #fff; border: none;">
+            <i class="fas fa-arrow-left me-2"></i> Back to Users
+        </a>
+    </div>
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h1 class="fw-bold" style="color: #1a1a2e; font-size: 1.8rem;">
+                <i class="fas fa-user-edit" style="color: #c9a84c;"></i> Edit User
+            </h1>
+            <p style="color: #6c757d;">Update user information and permissions</p>
+        </div>
+        <div>
+            <span class="badge px-4 py-2 rounded-pill" style="background: #c9a84c; color: #fff;">
+                <i class="fas fa-id-badge me-1"></i> 
+                {{ user.role|title }}
+            </span>
+        </div>
+    </div>
+
+    <!-- Edit Form -->
+    <div class="card border-0 shadow-sm rounded-4" style="border: 1px solid #e9ecef;">
+        <div class="card-header bg-transparent border-0 py-3">
+            <h5 class="fw-bold mb-0" style="color: #1a1a2e;"><i class="fas fa-info-circle me-2" style="color: #c9a84c;"></i> User Information</h5>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('edit_user', user_id=user.id) }}">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold" style="color: #1a1a2e;">Full Name</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border rounded-start-pill" style="border-color: #e9ecef;">
+                                <i class="fas fa-user" style="color: #c9a84c;"></i>
+                            </span>
+                            <input type="text" class="form-control rounded-end-pill" name="name" value="{{ user.name }}" required style="border-color: #e9ecef;">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold" style="color: #1a1a2e;">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border rounded-start-pill" style="border-color: #e9ecef;">
+                                <i class="fas fa-envelope" style="color: #c9a84c;"></i>
+                            </span>
+                            <input type="email" class="form-control rounded-end-pill" name="email" value="{{ user.email }}" required style="border-color: #e9ecef;">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold" style="color: #1a1a2e;">Phone Number</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border rounded-start-pill" style="border-color: #e9ecef;">
+                                <i class="fas fa-phone" style="color: #c9a84c;"></i>
+                            </span>
+                            <input type="text" class="form-control rounded-end-pill" name="phone" value="{{ user.phone or '' }}" style="border-color: #e9ecef;">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold" style="color: #1a1a2e;">Role</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border rounded-start-pill" style="border-color: #e9ecef;">
+                                <i class="fas fa-user-tag" style="color: #c9a84c;"></i>
+                            </span>
+                            <select class="form-select rounded-end-pill" name="role" style="border-color: #e9ecef;">
+                                <option value="student" {% if user.role == 'student' %}selected{% endif %}>Student</option>
+                                <option value="trainer" {% if user.role == 'trainer' %}selected{% endif %}>Trainer</option>
+                                <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>Admin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-check form-switch mt-4">
+                            <input class="form-check-input" type="checkbox" name="is_approved" id="is_approved" {% if user.is_approved %}checked{% endif %} style="border-color: #c9a84c;">
+                            <label class="form-check-label fw-semibold" for="is_approved" style="color: #1a1a2e;">Approved</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-check form-switch mt-4">
+                            <input class="form-check-input" type="checkbox" name="is_active" id="is_active" {% if user.is_active %}checked{% endif %} style="border-color: #c9a84c;">
+                            <label class="form-check-label fw-semibold" for="is_active" style="color: #1a1a2e;">Active</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <small style="color: #6c757d;">
+                        <i class="fas fa-calendar-alt me-1" style="color: #c9a84c;"></i>
+                        Joined: {{ user.created_at.strftime('%B %d, %Y') if user.created_at else 'N/A' }}
+                    </small>
+                </div>
+
+                <div class="mt-4 d-flex gap-2 flex-wrap">
+                    <a href="{{ url_for('admin_users') }}" class="btn rounded-pill px-5 py-2" style="background: #e9ecef; color: #6c757d; border: none;">
+                        <i class="fas fa-times me-1"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn rounded-pill px-5 py-2 fw-bold" style="background: #c9a84c; color: #fff; border: none;">
+                        <i class="fas fa-save me-1"></i> Update User
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ Force CSS - No Blue -->
+<style>
+    .btn {
+        transition: all 0.3s ease;
+    }
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(201,168,76,0.20);
+    }
+    .rounded-4 { border-radius: 20px !important; }
+    .form-control, .form-select {
+        border: 1px solid #e9ecef;
+        background: #fff;
+        transition: all 0.3s ease;
+        padding: 10px 18px;
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: #c9a84c;
+        box-shadow: 0 0 0 3px rgba(201,168,76,0.10);
+    }
+    .input-group-text {
+        border-color: #e9ecef;
+        background: #f8f9fa;
+    }
+    .form-check-input:checked {
+        background-color: #c9a84c;
+        border-color: #c9a84c;
+    }
+    .form-check-input:focus {
+        border-color: #c9a84c;
+        box-shadow: 0 0 0 3px rgba(201,168,76,0.10);
+    }
+</style>
+{% endblock %}

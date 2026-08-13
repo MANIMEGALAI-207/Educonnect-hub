@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Back Button -->
+    <div class="mb-3">
+        <a href="{{ url_for('admin_courses') }}" class="btn rounded-pill px-4 py-2" style="background: #c9a84c; color: #fff; border: none;">
+            <i class="fas fa-arrow-left me-2"></i> Back to Courses
+        </a>
+    </div>
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h1 class="fw-bold" style="color: #1a1a2e; font-size: 1.8rem;">
+                <i class="fas fa-percent" style="color: #c9a84c;"></i> Manage Discount
+            </h1>
+            <p style="color: #6c757d;">Apply or remove discounts for {{ course.title }}</p>
+        </div>
+        <div>
+            <span class="badge px-4 py-2 rounded-pill" style="background: #c9a84c; color: #fff;">
+                <i class="fas fa-tag me-1"></i> 
+                {{ course.title }}
+            </span>
+        </div>
+    </div>
+
+    <!-- Price Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="stats-card p-4 text-center rounded-4" style="background: #fff; border: 1px solid #e9ecef; border-top: 4px solid #c9a84c; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+                <p style="color: #6c757d; font-size: 0.85rem; margin-bottom: 4px;">Original Price</p>
+                <h2 class="fw-bold" style="color: #1a1a2e;">
+                    <i class="fas fa-rupee-sign me-1" style="color: #c9a84c;"></i> {{ course.original_price or course.price }}
+                </h2>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="stats-card p-4 text-center rounded-4" style="background: #fff; border: 1px solid #e9ecef; border-top: 4px solid #c9a84c; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+                <p style="color: #6c757d; font-size: 0.85rem; margin-bottom: 4px;">Current Price</p>
+                <h2 class="fw-bold" style="color: #c9a84c;">
+                    <i class="fas fa-rupee-sign me-1"></i> {{ course.price }}
+                    {% if course.discount_percent > 0 %}
+                        <span class="badge px-3 py-2 rounded-pill ms-2" style="background: #c9a84c; color: #fff;">
+                            <i class="fas fa-tag me-1"></i> {{ course.discount_percent }}% OFF
+                        </span>
+                    {% endif %}
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Apply Discount Form -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4" style="border: 1px solid #e9ecef;">
+        <div class="card-header bg-transparent border-0 py-3">
+            <h5 class="fw-bold mb-0" style="color: #1a1a2e;"><i class="fas fa-plus-circle me-2" style="color: #c9a84c;"></i> Apply Discount</h5>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('discount_manage', course_id=course.id) }}">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-8">
+                        <label class="form-label fw-semibold" style="color: #1a1a2e;">Discount Percentage (%)</label>
+                        <div class="input-group">
+                            <input type="number" class="form-control rounded-start-pill" 
+                                   name="discount_percent" placeholder="Enter discount between 0 and 100" 
+                                   min="0" max="100" step="0.5" 
+                                   value="{{ course.discount_percent or 0 }}" required style="border-color: #e9ecef; padding: 10px 18px;">
+                            <span class="input-group-text rounded-end-pill" style="border-color: #e9ecef; background: rgba(201,168,76,0.06); color: #c9a84c; font-weight: 600;">%</span>
+                        </div>
+                        <small style="color: #6c757d;">Enter discount between 0 and 100%</small>
+                    </div>
+                    <div class="col-md-4">
+                        <button type="submit" name="action" value="apply" class="btn w-100 rounded-pill py-2 fw-bold" style="background: #c9a84c; color: #fff; border: none;">
+                            <i class="fas fa-check me-1"></i> Apply Discount
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Remove Discount -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4" style="border: 1px solid #e9ecef;">
+        <div class="card-header bg-transparent border-0 py-3">
+            <h5 class="fw-bold mb-0" style="color: #1a1a2e;"><i class="fas fa-times-circle me-2" style="color: #dc3545;"></i> Remove Discount</h5>
+        </div>
+        <div class="card-body">
+            <div class="row g-3 align-items-center">
+                <div class="col-md-8">
+                    <p style="color: #6c757d; margin-bottom: 4px;">Remove the current discount and restore original price.</p>
+                    {% if course.discount_percent > 0 %}
+                        <span class="badge px-3 py-2 rounded-pill" style="background: #e8c84a; color: #1a1a2e;">
+                            Current Discount: {{ course.discount_percent }}% OFF
+                        </span>
+                    {% else %}
+                        <span class="badge px-3 py-2 rounded-pill" style="background: #e9ecef; color: #6c757d;">No discount applied</span>
+                    {% endif %}
+                </div>
+                <div class="col-md-4">
+                    <form method="POST" action="{{ url_for('discount_manage', course_id=course.id) }}">
+                        <button type="submit" name="action" value="remove" class="btn w-100 rounded-pill py-2 fw-bold" 
+                                style="background: #dc3545; color: #fff; border: none; {% if course.discount_percent == 0 %}opacity: 0.5; cursor: not-allowed;{% endif %}"
+                                {% if course.discount_percent == 0 %}disabled{% endif %}>
+                            <i class="fas fa-undo me-1"></i> Remove Discount
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Presets -->
+    <div class="card border-0 shadow-sm rounded-4" style="border: 1px solid #e9ecef;">
+        <div class="card-header bg-transparent border-0 py-3">
+            <h5 class="fw-bold mb-0" style="color: #1a1a2e;"><i class="fas fa-bolt me-2" style="color: #c9a84c;"></i> Quick Discount Presets</h5>
+        </div>
+        <div class="card-body">
+            <div class="d-flex flex-wrap gap-3">
+                <form method="POST" action="{{ url_for('discount_manage', course_id=course.id) }}" style="display:inline;">
+                    <input type="hidden" name="discount_percent" value="10">
+                    <button type="submit" name="action" value="apply" class="btn rounded-pill px-4 py-2" style="background: #f8f9fa; color: #1a1a2e; border: 1px solid #e9ecef;">
+                        <i class="fas fa-percent me-1" style="color: #c9a84c;"></i> 10% OFF
+                    </button>
+                </form>
+                <form method="POST" action="{{ url_for('discount_manage', course_id=course.id) }}" style="display:inline;">
+                    <input type="hidden" name="discount_percent" value="20">
+                    <button type="submit" name="action" value="apply" class="btn rounded-pill px-4 py-2" style="background: #f8f9fa; color: #1a1a2e; border: 1px solid #e9ecef;">
+                        <i class="fas fa-percent me-1" style="color: #c9a84c;"></i> 20% OFF
+                    </button>
+                </form>
+                <form method="POST" action="{{ url_for('discount_manage', course_id=course.id) }}" style="display:inline;">
+                    <input type="hidden" name="discount_percent" value="30">
+                    <button type="submit" name="action" value="apply" class="btn rounded-pill px-4 py-2" style="background: #f8f9fa; color: #1a1a2e; border: 1px solid #e9ecef;">
+                        <i class="fas fa-percent me-1" style="color: #c9a84c;"></i> 30% OFF
+                    </button>
+                </form>
+                <form method="POST" action="{{ url_for('discount_manage', course_id=course.id) }}" style="display:inline;">
+                    <input type="hidden" name="discount_percent" value="50">
+                    <button type="submit" name="action" value="apply" class="btn rounded-pill px-4 py-2" style="background: #f8f9fa; color: #1a1a2e; border: 1px solid #e9ecef;">
+                        <i class="fas fa-percent me-1" style="color: #c9a84c;"></i> 50% OFF
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="mt-4">
+        <a href="{{ url_for('admin_courses') }}" class="btn rounded-pill px-4 py-2" style="background: #f8f9fa; color: #1a1a2e; border: 1px solid #e9ecef;">
+            <i class="fas fa-arrow-left me-2" style="color: #c9a84c;"></i> Back to Courses
+        </a>
+    </div>
+</div>
+
+<!-- ✅ Force CSS - No Green -->
+<style>
+    .stats-card {
+        transition: all 0.3s ease;
+    }
+    .stats-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(201,168,76,0.10) !important;
+    }
+    .btn {
+        transition: all 0.3s ease;
+    }
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(201,168,76,0.20);
+    }
+    .rounded-4 { border-radius: 20px !important; }
+    .form-control {
+        border: 1px solid #e9ecef;
+        background: #fff;
+        transition: all 0.3s ease;
+    }
+    .form-control:focus {
+        border-color: #c9a84c;
+        box-shadow: 0 0 0 3px rgba(201,168,76,0.10);
+    }
+    .input-group-text {
+        border-color: #e9ecef;
+    }
+</style>
+{% endblock %}

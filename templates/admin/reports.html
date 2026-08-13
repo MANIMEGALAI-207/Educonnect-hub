@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h1 class="fw-bold" style="color: #1a1a2e; font-size: 1.8rem;">
+                <i class="fas fa-chart-bar" style="color: #c9a84c;"></i> Reports
+            </h1>
+            <p style="color: #6c757d;">Course-wise performance and progress reports</p>
+        </div>
+        <div>
+            <span class="badge px-4 py-2 rounded-pill" style="background: #c9a84c; color: #fff;">
+                <i class="fas fa-calendar-alt me-1"></i> 
+                {{ now.strftime('%B %d, %Y') if now else '' }}
+            </span>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3 col-6">
+            <div class="stats-card p-3 text-center rounded-4" style="background: #fff; border: 1px solid #e9ecef; border-top: 4px solid #c9a84c; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+                <h2 class="fw-bold mb-0" style="color: #1a1a2e; font-size: 2.5rem;">{{ total_courses or 0 }}</h2>
+                <p style="color: #6c757d; font-size: 0.9rem; margin-bottom: 0;">Total Courses</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stats-card p-3 text-center rounded-4" style="background: #fff; border: 1px solid #e9ecef; border-top: 4px solid #c9a84c; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+                <h2 class="fw-bold mb-0" style="color: #1a1a2e; font-size: 2.5rem;">{{ total_students or 0 }}</h2>
+                <p style="color: #6c757d; font-size: 0.9rem; margin-bottom: 0;">Total Students</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stats-card p-3 text-center rounded-4" style="background: #fff; border: 1px solid #e9ecef; border-top: 4px solid #c9a84c; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+                <h2 class="fw-bold mb-0" style="color: #1a1a2e; font-size: 2.5rem;">{{ total_trainers or 0 }}</h2>
+                <p style="color: #6c757d; font-size: 0.9rem; margin-bottom: 0;">Total Trainers</p>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- Course Wise Report -->
+    <div class="card border-0 shadow-sm rounded-4" style="border: 1px solid #e9ecef;">
+        <div class="card-header bg-transparent border-0 py-3 d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold mb-0" style="color: #1a1a2e;"><i class="fas fa-list me-2" style="color: #c9a84c;"></i> Course Wise Report</h5>
+            <div class="d-flex gap-2">
+                <span class="badge px-3 py-2 rounded-pill" style="background: #c9a84c; color: #fff;">🟢 Excellent: {{ course_data|selectattr('avg_progress', 'ge', 70)|list|length }}</span>
+                <span class="badge px-3 py-2 rounded-pill" style="background: #e8c84a; color: #1a1a2e;">🟡 Average: {{ course_data|selectattr('avg_progress', 'ge', 40)|rejectattr('avg_progress', 'ge', 70)|list|length }}</span>
+                <span class="badge px-3 py-2 rounded-pill" style="background: #dc3545; color: #fff;">🔴 Needs Improvement: {{ course_data|rejectattr('avg_progress', 'ge', 40)|list|length }}</span>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <!-- ✅ No Blue Header -->
+                    <thead style="background: #f8f9fa !important;">
+                        <tr>
+                            <th class="ps-4 py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">#</th>
+                            <th class="py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Course</th>
+                            <th class="py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Trainer</th>
+                            <th class="py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Students</th>
+                            <th class="py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Avg Progress</th>
+                            <th class="py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Completed</th>
+                            <th class="py-3 pe-4" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for data in course_data %}
+                        <tr>
+                            <td class="ps-4" style="color: #1a1a2e;">{{ loop.index }}</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 30px; height: 30px; background: rgba(201,168,76,0.12);">
+                                        <span class="fw-bold" style="color: #c9a84c; font-size: 0.8rem;">{{ data.course.title[0]|upper }}</span>
+                                    </div>
+                                    <strong style="color: #1a1a2e;">{{ data.course.title }}</strong>
+                                </div>
+                            </td>
+                            <td style="color: #6c757d;">{{ data.trainer.name if data.trainer else 'N/A' }}</td>
+                            <td>
+                                <span class="badge px-3 py-2 rounded-pill" style="background: #c9a84c; color: #fff;">
+                                    <i class="fas fa-users me-1"></i> {{ data.total_students }}
+                                </span>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="progress" style="width: 120px; height: 20px; border-radius: 20px; background: #e9ecef;">
+                                        <div class="progress-bar rounded-pill" 
+                                             style="width: {{ data.avg_progress if data.avg_progress else 0 }}%; background: {% if data.avg_progress >= 70 %}#c9a84c{% elif data.avg_progress >= 40 %}#e8c84a{% else %}#dc3545{% endif %};">
+                                            {{ data.avg_progress if data.avg_progress else 0 }}%
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge px-3 py-2 rounded-pill" style="background: #c9a84c; color: #fff;">
+                                    {{ data.completed }}/{{ data.total_students }}
+                                </span>
+                            </td>
+                            <td class="pe-4">
+                                {% if data.avg_progress >= 70 %}
+                                    <span class="badge px-3 py-2 rounded-pill" style="background: #c9a84c; color: #fff;">
+                                        <i class="fas fa-check-circle me-1"></i> Excellent
+                                    </span>
+                                {% elif data.avg_progress >= 40 %}
+                                    <span class="badge px-3 py-2 rounded-pill" style="background: #e8c84a; color: #1a1a2e;">
+                                        <i class="fas fa-exclamation-triangle me-1"></i> Average
+                                    </span>
+                                {% else %}
+                                    <span class="badge px-3 py-2 rounded-pill" style="background: #dc3545; color: #fff;">
+                                        <i class="fas fa-exclamation-circle me-1"></i> Needs Improvement
+                                    </span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center py-4" style="color: #6c757d;">No courses found</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer bg-transparent border-0 py-3">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <small style="color: #6c757d;">Showing {{ course_data|length }} courses</small>
+                <div class="d-flex gap-3">
+                    <span><span class="badge px-2 py-1 rounded-pill" style="background: #c9a84c; color: #fff;">🟢</span> Excellent: {{ course_data|selectattr('avg_progress', 'ge', 70)|list|length }}</span>
+                    <span><span class="badge px-2 py-1 rounded-pill" style="background: #e8c84a; color: #1a1a2e;">🟡</span> Average: {{ course_data|selectattr('avg_progress', 'ge', 40)|rejectattr('avg_progress', 'ge', 70)|list|length }}</span>
+                    <span><span class="badge px-2 py-1 rounded-pill" style="background: #dc3545; color: #fff;">🔴</span> Needs Improvement: {{ course_data|rejectattr('avg_progress', 'ge', 40)|list|length }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ Force CSS - No Blue/Green -->
+<style>
+    .stats-card {
+        transition: all 0.3s ease;
+    }
+    .stats-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(201,168,76,0.10) !important;
+    }
+    .btn {
+        transition: all 0.3s ease;
+    }
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(201,168,76,0.20);
+    }
+    .rounded-4 { border-radius: 20px !important; }
+    .table thead {
+        background: #f8f9fa !important;
+    }
+    .table thead th {
+        color: #1a1a2e !important;
+        background: #f8f9fa !important;
+        border-bottom: 2px solid #e9ecef !important;
+    }
+    .table tbody td {
+        color: #1a1a2e !important;
+    }
+    .table tbody tr:hover {
+        background: #f8f9fa !important;
+    }
+    .card-header {
+        background: transparent !important;
+        border-bottom: none !important;
+    }
+    .progress {
+        background: #e9ecef;
+        border-radius: 20px;
+        height: 20px;
+    }
+    .progress-bar {
+        font-weight: 600;
+        font-size: 0.7rem;
+        border-radius: 20px;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Trainer Dashboard{% endblock %}
+{% block content %}
+
+<div class="row">
+    <div class="col-md-12">
+        <h2><i class="fas fa-chalkboard-teacher"></i> Trainer Dashboard</h2>
+        <hr>
+    </div>
+</div>
+<!-- Find this section and REPLACE with the code below -->
+{% if session.status == 'scheduled' %}
+    <!-- START WITH BIGBLUEBUTTON -->
+    <a href="{{ url_for('start_bbb_class', session_id=session.id) }}" 
+       class="btn btn-success btn-sm">
+        <i class="fas fa-video"></i> Start Class (BBB)
+    </a>
+{% elif session.status == 'live' %}
+    <!-- JOIN BIGBLUEBUTTON -->
+    <a href="{{ url_for('start_bbb_class', session_id=session.id) }}" 
+       class="btn btn-danger btn-sm">
+        <i class="fas fa-video"></i> Join Class
+    </a>
+    <button class="btn btn-primary btn-sm" onclick="copyLink('{{ session.meeting_link }}')">
+        <i class="fas fa-copy"></i> Copy Link
+    </button>
+{% endif %}
+<div class="row mt-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <i class="fas fa-book"></i> My Courses
+            </div>
+            <div class="card-body">
+                {% if courses %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for course in courses %}
+                                <tr>
+                                    <td>{{ loop.index }}</td>
+                                    <td><strong>{{ course.title }}</strong></td>
+                                    <td>{{ course.category or 'General' }}</td>
+                                    <td>₹{{ course.price }}</td>
+                                    <td>
+                                        <span class="badge bg-{% if course.is_published %}success{% else %}warning{% endif %}">
+                                            {% if course.is_published %}
+                                                <i class="fas fa-check-circle"></i> Published
+                                            {% else %}
+                                                <i class="fas fa-clock"></i> Pending Approval
+                                            {% endif %}
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="alert alert-info text-center">
+                        <i class="fas fa-info-circle"></i> You haven't created any courses yet.
+                    </div>
+                {% endif %}
+                <a href="{{ url_for('create_course_trainer') }}" class="btn btn-success mt-3">
+                    <i class="fas fa-plus"></i> Create New Course
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <i class="fas fa-chart-line"></i> Quick Stats
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="fw-bold">Total Courses:</label>
+                    <h3>{{ courses|length }}</h3>
+                </div>
+                <div class="mb-3">
+                    <label class="fw-bold">Published:</label>
+                    <h3 class="text-success">{{ courses|selectattr('is_published')|list|length }}</h3>
+                </div>
+                <div>
+                    <label class="fw-bold">Pending Approval:</label>
+                    <h3 class="text-warning">{{ courses|rejectattr('is_published')|list|length }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

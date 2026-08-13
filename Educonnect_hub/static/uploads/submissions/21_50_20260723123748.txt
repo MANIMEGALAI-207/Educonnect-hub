@@ -1,0 +1,16 @@
+Assignment Submission
+
+Student: Varshini
+Email: varshini@gmail.com
+Assignment: Java Assignment 5: File I/O
+Course: Java
+Submitted: 2026-07-12 12:55
+
+This is the submitted assignment file.
+
+--- Assignment Content ---
+I have completed this assignment.
+Here is my work.
+
+Thank you,
+Varshini

@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Back Button -->
+    <div class="mb-3">
+        <a href="{{ url_for('student_dashboard') }}" class="btn rounded-pill px-4 py-2" style="background: #c9a84c; color: #fff; border: none;">
+            <i class="fas fa-arrow-left me-2"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h1 class="fw-bold" style="color: #1a1a2e; font-size: 1.8rem;">
+                <i class="fas fa-calendar-alt" style="color: #c9a84c;"></i> Class Schedule
+            </h1>
+            <p style="color: #6c757d;">Your upcoming live classes and sessions</p>
+        </div>
+        <div>
+            <span class="badge px-4 py-2 rounded-pill" style="background: #c9a84c; color: #fff; font-size: 0.9rem;">
+                <i class="fas fa-clock me-1"></i> 
+                {{ sessions|length }} Upcoming Classes
+            </span>
+        </div>
+    </div>
+
+    <!-- Schedule Table -->
+    {% if sessions %}
+    <div class="card border-0 shadow-sm rounded-4" style="border: 1px solid #e9ecef;">
+        <div class="card-header bg-transparent border-0 py-3">
+            <h5 class="fw-bold mb-0" style="color: #1a1a2e;"><i class="fas fa-list me-2" style="color: #c9a84c;"></i> Upcoming Classes</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <!-- ✅ Table Header - No Blue, Only Light Gray -->
+                    <thead style="background: #f8f9fa !important;">
+                        <tr>
+                            <th class="ps-4 py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">#</th>
+                            <th class="py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Topic</th>
+                            <th class="py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Course</th>
+                            <th class="py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Batch</th>
+                            <th class="py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Schedule</th>
+                            <th class="py-3" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Status</th>
+                            <th class="py-3 pe-4" style="font-weight: 600; color: #1a1a2e !important; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in sessions %}
+                        <tr>
+                            <td class="ps-4" style="color: #1a1a2e;">{{ loop.index }}</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 30px; height: 30px; background: rgba(201,168,76,0.12);">
+                                        <span class="fw-bold" style="color: #c9a84c; font-size: 0.8rem;">{{ item.session.topic[0]|upper }}</span>
+                                    </div>
+                                    <span style="color: #1a1a2e;">{{ item.session.topic }}</span>
+                                </div>
+                            </td>
+                            <td style="color: #1a1a2e;">{{ item.course.title }}</td>
+                            <td style="color: #1a1a2e;">{{ item.batch_name }}</td>
+                            <td style="color: #1a1a2e;">
+                                <i class="fas fa-clock me-1" style="color: #c9a84c;"></i>
+                                {{ item.schedule_time or 'N/A' }}
+                            </td>
+                            <td>
+                                {% if item.status == 'live' %}
+                                    <span class="badge px-3 py-2 rounded-pill" style="background: #dc3545; color: #fff;">
+                                        <span class="blink-dot me-1"></span> Live
+                                    </span>
+                                {% else %}
+                                    <span class="badge px-3 py-2 rounded-pill" style="background: #e9ecef; color: #6c757d;">Scheduled</span>
+                                {% endif %}
+                            </td>
+                            <td class="pe-4">
+                                {% if item.status == 'live' %}
+                                    <a href="{{ item.session.meeting_link or 'https://hello.freeconference.com/conf/call/9378368' }}" 
+                                       target="_blank" class="btn btn-sm rounded-pill px-3" style="background: #c9a84c; color: #fff; border: none;">
+                                        <i class="fas fa-video me-1"></i> Join
+                                    </a>
+                                {% else %}
+                                    <button class="btn btn-sm rounded-pill px-3" style="background: #e9ecef; color: #6c757d; border: none;" disabled>
+                                        <i class="fas fa-clock me-1"></i> Upcoming
+                                    </button>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer bg-transparent border-0 py-3">
+            <small style="color: #6c757d;">Showing {{ sessions|length }} upcoming classes</small>
+        </div>
+    </div>
+    {% else %}
+    <div class="card border-0 shadow-sm rounded-4 text-center py-5" style="border: 1px solid #e9ecef;">
+        <div class="card-body">
+            <i class="fas fa-calendar-alt fa-4x d-block mb-3" style="color: #c9a84c; opacity: 0.3;"></i>
+            <h4 class="fw-bold" style="color: #1a1a2e;">No Classes Scheduled</h4>
+            <p style="color: #6c757d;">You don't have any upcoming classes at the moment.</p>
+            <a href="{{ url_for('student_courses') }}" class="btn rounded-pill px-4 py-2 mt-2" style="background: #c9a84c; color: #fff; border: none;">
+                <i class="fas fa-book me-1"></i> Browse Courses
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- ✅ Force CSS to Remove Any Blue -->
+<style>
+    /* Force remove any blue */
+    .table thead {
+        background: #f8f9fa !important;
+    }
+    .table thead th {
+        color: #1a1a2e !important;
+        background: #f8f9fa !important;
+        border-bottom: 2px solid #e9ecef !important;
+    }
+    .table tbody td {
+        color: #1a1a2e !important;
+    }
+    .table tbody tr:hover {
+        background: #f8f9fa !important;
+    }
+    .btn {
+        transition: all 0.3s ease;
+    }
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(201,168,76,0.20);
+    }
+    .rounded-4 { border-radius: 20px !important; }
+    .blink-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: #fff;
+        border-radius: 50%;
+        animation: blink 1s infinite;
+        margin-right: 4px;
+    }
+    @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.2; }
+    }
+    .card-header {
+        background: transparent !important;
+        border-bottom: none !important;
+    }
+</style>
+{% endblock %}

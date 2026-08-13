@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="fw-bold" style="color: #1a1a2e;">
+        <i class="fas fa-calendar-check" style="color: #c9a84c;"></i> My Attendance
+    </h1>
+
+    {% if attendance_data %}
+        <div class="row g-4 mt-3">
+            {% for data in attendance_data %}
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm rounded-4" style="border: 1px solid #f0e8d8; background: #fff;">
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold" style="color: #1a1a2e;">{{ data.course.title }}</h5>
+                        
+                        <!-- Progress Bar - Navy & Gold Theme -->
+                        <div class="progress mt-3" style="height: 30px; border-radius: 20px; background: #f0ece4;">
+                            <div class="progress-bar rounded-pill fw-bold" 
+                                 style="width: {{ data.percentage }}%; background: linear-gradient(90deg, #c9a84c, #b8953a); color: #fff; font-size: 0.9rem;">
+                                {{ data.percentage }}%
+                            </div>
+                        </div>
+                        
+                        <!-- Stats - Navy & Gold Theme -->
+                        <div class="row mt-3">
+                            <div class="col-4">
+                                <span class="badge d-block py-2" style="background: #1a1a2e; color: #fff; font-size: 0.9rem;">
+                                    ✅ {{ data.present }}
+                                </span>
+                                <small style="color: #4a3a2a;">Present</small>
+                            </div>
+                            <div class="col-4">
+                                <span class="badge d-block py-2" style="background: #c9a84c; color: #fff; font-size: 0.9rem;">
+                                    ⏳ {{ data.late }}
+                                </span>
+                                <small style="color: #4a3a2a;">Late</small>
+                            </div>
+                            <div class="col-4">
+                                <span class="badge d-block py-2" style="background: #b8953a; color: #fff; font-size: 0.9rem;">
+                                    ❌ {{ data.absent }}
+                                </span>
+                                <small style="color: #4a3a2a;">Absent</small>
+                            </div>
+                        </div>
+                        <small class="text-muted" style="color: #aaa090 !important;">Total Classes: {{ data.total }}</small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert rounded-4 mt-4" style="background: #f8f0e0; border: 1px solid #f0e8d8; color: #4a3a2a;">
+            <i class="fas fa-info-circle me-2" style="color: #c9a84c;"></i>
+            No attendance records found.
+        </div>
+    {% endif %}
+
+    <div class="mt-3">
+        <a href="{{ url_for('student_dashboard') }}" class="btn rounded-pill px-4" style="background: #f8f9fa; color: #1a1a2e; border: 1px solid #f0e8d8;">
+            <i class="fas fa-arrow-left me-2" style="color: #c9a84c;"></i> Back
+        </a>
+    </div>
+</div>
+
+<style>
+    .card:hover {
+        transform: translateY(-5px);
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 30px rgba(201, 168, 76, 0.15) !important;
+    }
+    .badge {
+        font-weight: 600;
+        border-radius: 20px !important;
+    }
+    .rounded-4 {
+        border-radius: 20px !important;
+    }
+    .progress {
+        border-radius: 20px !important;
+        overflow: hidden;
+    }
+    .progress-bar {
+        transition: width 1s ease;
+    }
+</style>
+{% endblock %}

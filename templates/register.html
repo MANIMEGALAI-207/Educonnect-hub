@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect Hub - Register</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            background: #f8f6f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: 
+                radial-gradient(ellipse at 10% 20%, rgba(201, 168, 76, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 80%, rgba(26, 26, 46, 0.04) 0%, transparent 50%);
+        }
+
+        /* ============ REGISTER CARD ============ */
+        .register-wrapper {
+            width: 100%;
+            max-width: 520px;
+            padding: 20px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .register-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            border-radius: 28px;
+            padding: 48px 40px 40px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.06),
+                0 4px 20px rgba(0, 0, 0, 0.02),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.4s ease;
+        }
+
+        .register-card:hover {
+            box-shadow: 
+                0 30px 80px rgba(0, 0, 0, 0.08),
+                0 4px 20px rgba(0, 0, 0, 0.02);
+        }
+
+        /* ============ BRAND HEADER ============ */
+        .brand-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .brand-header .logo-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #c9a84c, #b8953a);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 2rem;
+            color: #fff;
+            box-shadow: 0 8px 30px rgba(201, 168, 76, 0.25);
+        }
+
+        .brand-header h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #1a1a2e;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-header h2 span {
+            color: #c9a84c;
+        }
+
+        .brand-header p {
+            color: #8a8a9a;
+            font-size: 0.95rem;
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        /* ============ FLASH MESSAGE ============ */
+        .flash-message {
+            padding: 14px 18px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .flash-message.success {
+            background: rgba(46, 125, 50, 0.08);
+            color: #2e7d32;
+            border: 1px solid rgba(46, 125, 50, 0.12);
+        }
+
+        .flash-message.danger {
+            background: rgba(198, 40, 40, 0.08);
+            color: #c62828;
+            border: 1px solid rgba(198, 40, 40, 0.12);
+        }
+
+        .flash-message.warning {
+            background: rgba(201, 168, 76, 0.10);
+            color: #8d7a3a;
+            border: 1px solid rgba(201, 168, 76, 0.15);
+        }
+
+        .flash-message i {
+            font-size: 1.1rem;
+        }
+
+        /* ============ FORM ============ */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+            display: block;
+            letter-spacing: 0.3px;
+        }
+
+        .form-group .input-wrapper {
+            position: relative;
+        }
+
+        .form-group .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #b0b0c0;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .form-group .input-wrapper input,
+        .form-group .input-wrapper select {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            border: 2px solid #edebe6;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            background: #fafaf8;
+            transition: all 0.3s ease;
+            color: #1a1a2e;
+            outline: none;
+            appearance: none;
+        }
+
+        .form-group .input-wrapper select {
+            padding-right: 44px;
+            cursor: pointer;
+        }
+
+        .form-group .input-wrapper .select-arrow {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #b0b0c0;
+            pointer-events: none;
+        }
+
+        .form-group .input-wrapper input:focus,
+        .form-group .input-wrapper select:focus {
+            border-color: #c9a84c;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.08);
+        }
+
+        .form-group .input-wrapper input:focus + i,
+        .form-group .input-wrapper select:focus ~ i {
+            color: #c9a84c;
+        }
+
+        .form-group .input-wrapper input::placeholder {
+            color: #b8b8c8;
+            font-weight: 400;
+        }
+
+        /* ============ PASSWORD TOGGLE ============ */
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #b0b0c0;
+            cursor: pointer;
+            padding: 4px;
+            transition: color 0.3s ease;
+        }
+
+        .password-toggle:hover {
+            color: #c9a84c;
+        }
+
+        /* ============ ROLE SELECT ============ */
+        .role-options {
+            display: flex;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .role-options .role-btn {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #edebe6;
+            border-radius: 12px;
+            background: #fafaf8;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #5a5a6a;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .role-options .role-btn i {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+
+        .role-options .role-btn:hover {
+            border-color: #c9a84c;
+            background: rgba(201, 168, 76, 0.04);
+        }
+
+        .role-options .role-btn.active {
+            border-color: #c9a84c;
+            background: rgba(201, 168, 76, 0.08);
+            color: #c9a84c;
+        }
+
+        .role-options .role-btn input[type="radio"] {
+            display: none;
+        }
+
+        /* ============ PROFESSIONAL DETAILS - NEW ============ */
+        .professional-section {
+            background: rgba(248, 240, 224, 0.5);
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            border-radius: 16px;
+            padding: 20px 18px 16px;
+            margin-top: 4px;
+            display: none;
+            transition: all 0.3s ease;
+        }
+
+        .professional-section.show {
+            display: block;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .professional-section .section-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .professional-section .section-title i {
+            color: #c9a84c;
+        }
+
+        .professional-section .form-group {
+            margin-bottom: 14px;
+        }
+
+        .professional-section .form-group label {
+            font-size: 0.8rem;
+            color: #5a5a6a;
+        }
+
+        .professional-section .form-group .input-wrapper input {
+            padding: 12px 16px 12px 44px;
+            font-size: 0.9rem;
+            background: #ffffff;
+        }
+
+        .professional-section .form-group .input-wrapper input::placeholder {
+            font-size: 0.85rem;
+        }
+
+        .professional-section .form-group .input-wrapper i {
+            font-size: 0.9rem;
+        }
+
+        /* ============ BUTTON ============ */
+        .btn-register-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #c9a84c, #b8953a);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 20px rgba(201, 168, 76, 0.25);
+            margin-top: 8px;
+        }
+
+        .btn-register-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(201, 168, 76, 0.35);
+        }
+
+        .btn-register-submit:active {
+            transform: translateY(-1px);
+        }
+
+        /* ============ LOGIN LINK ============ */
+        .login-link {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.95rem;
+            color: #5a5a6a;
+        }
+
+        .login-link a {
+            color: #c9a84c;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .login-link a:hover {
+            color: #b8953a;
+            text-decoration: underline;
+        }
+
+        /* ============ ANIMATIONS ============ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 480px) {
+            .register-card {
+                padding: 32px 20px 28px;
+            }
+
+            .brand-header h2 {
+                font-size: 1.3rem;
+            }
+
+            .brand-header .logo-icon {
+                width: 52px;
+                height: 52px;
+                font-size: 1.5rem;
+            }
+
+            .role-options {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .form-group .input-wrapper input,
+            .form-group .input-wrapper select {
+                padding: 12px 16px 12px 44px;
+                font-size: 0.9rem;
+            }
+
+            .professional-section {
+                padding: 16px 14px 12px;
+            }
+        }
+
+        /* ============ FOOTER TEXT ============ */
+        .footer-text {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.8rem;
+            color: #b0b0c0;
+            letter-spacing: 0.3px;
+        }
+
+        .footer-text a {
+            color: #b0b0c0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-text a:hover {
+            color: #c9a84c;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-wrapper">
+        <div class="register-card">
+
+            <!-- Brand Header -->
+            <div class="brand-header">
+                <div class="logo-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h2>Create <span>Account</span></h2>
+                <p>Join EduConnect Hub and start learning</p>
+            </div>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">
+                            <i class="fas fa-{% if category == 'success' %}check-circle{% elif category == 'danger' %}exclamation-circle{% else %}info-circle{% endif %}"></i>
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- Register Form -->
+            <form method="POST" action="{{ url_for('register') }}">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" value="{{ request.form.get('name', '') }}" required autofocus>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" name="email" placeholder="your@email.com" value="{{ request.form.get('email', '') }}" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" placeholder="Create a password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword()">
+                            <i class="fas fa-eye" id="toggleIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Register as</label>
+                    <div class="role-options">
+                        <label class="role-btn active" onclick="selectRole(this, 'student')">
+                            <i class="fas fa-user-graduate"></i>
+                            Student
+                            <input type="radio" name="role" value="student" checked>
+                        </label>
+                        <label class="role-btn" onclick="selectRole(this, 'trainer')">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            Trainer
+                            <input type="radio" name="role" value="trainer">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- ✅ NEW: Professional Details Section (Shows only for Trainer) -->
+                <div class="professional-section" id="professionalSection">
+                    <div class="section-title">
+                        <i class="fas fa-graduation-cap"></i>
+                        Professional Details
+                    </div>
+
+                    <div class="form-group">
+                        <label for="qualification">Qualification</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-certificate"></i>
+                            <input type="text" id="qualification" name="qualification" 
+                                   placeholder="B.Tech, M.Sc, Ph.D, etc." 
+                                   value="{{ request.form.get('qualification', '') }}">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expertise">Expertise / Skills</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lightbulb"></i>
+                            <input type="text" id="expertise" name="expertise" 
+                                   placeholder="Java, Python, Web Development, etc." 
+                                   value="{{ request.form.get('expertise', '') }}">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-phone"></i>
+                            <input type="text" id="phone" name="phone" 
+                                   placeholder="+91 98765 43210" 
+                                   value="{{ request.form.get('phone', '') }}">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-register-submit">
+                    <i class="fas fa-user-plus"></i> Register
+                </button>
+            </form>
+
+            <!-- Login Link -->
+            <div class="login-link">
+                Already have an account? <a href="{{ url_for('login') }}">Login here</a>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer-text">
+                &copy; 2026 <a href="#">EduConnect Hub</a>. All rights reserved.
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Toggle Password Visibility
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('toggleIcon');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        // Select Role and Show/Hide Professional Section
+        function selectRole(el, role) {
+            // Update active state
+            document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+            el.classList.add('active');
+            el.querySelector('input[type="radio"]').checked = true;
+
+            // Show/Hide Professional Section
+            const profSection = document.getElementById('professionalSection');
+            if (role === 'trainer') {
+                profSection.classList.add('show');
+            } else {
+                profSection.classList.remove('show');
+            }
+        }
+
+        // Check default role on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const activeRole = document.querySelector('.role-btn.active input[type="radio"]');
+            if (activeRole && activeRole.value === 'trainer') {
+                document.getElementById('professionalSection').classList.add('show');
+            }
+        });
+    </script>
+
+</body>
+</html>

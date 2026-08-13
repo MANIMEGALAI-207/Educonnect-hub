@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect Hub - {% block title %}{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <style>
+        /* ============ GLOBAL RESET ============ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f8f6f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(ellipse at 10% 20%, rgba(201, 168, 76, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 80%, rgba(26, 26, 46, 0.03) 0%, transparent 50%);
+        }
+
+        main {
+            flex: 1;
+        }
+
+        /* ============ PREMIUM NAVBAR ============ */
+        .navbar-premium {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2a2a4e 100%);
+            padding: 10px 0;
+            box-shadow: 0 4px 30px rgba(26, 26, 46, 0.2);
+            border-bottom: 3px solid #c9a84c;
+            position: sticky;
+            top: 0;
+            z-index: 1050;
+        }
+
+        .navbar-premium .navbar-brand {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: #fff !important;
+            letter-spacing: -0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-premium .navbar-brand i {
+            color: #c9a84c;
+            margin-right: 8px;
+            font-size: 1.5rem;
+        }
+
+        .navbar-premium .navbar-brand:hover {
+            transform: scale(1.02);
+        }
+
+        .navbar-premium .nav-link {
+            color: rgba(255, 255, 255, 0.75) !important;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 8px 16px !important;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .navbar-premium .nav-link:hover {
+            color: #fff !important;
+            background: rgba(201, 168, 76, 0.12);
+            transform: translateY(-1px);
+        }
+
+        .navbar-premium .nav-link.active {
+            color: #c9a84c !important;
+            background: rgba(201, 168, 76, 0.15);
+        }
+
+        .navbar-premium .nav-link i {
+            margin-right: 6px;
+            font-size: 0.9rem;
+        }
+
+        /* Dropdown Premium */
+        .navbar-premium .dropdown-menu {
+            background: #1a1a2e;
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            border-radius: 16px;
+            padding: 8px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(20px);
+            min-width: 220px;
+        }
+
+        .navbar-premium .dropdown-item {
+            color: rgba(255, 255, 255, 0.85);
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .navbar-premium .dropdown-item:hover {
+            background: rgba(201, 168, 76, 0.12);
+            color: #c9a84c;
+            transform: translateX(4px);
+        }
+
+        .navbar-premium .dropdown-item i {
+            width: 22px;
+            color: #c9a84c;
+            margin-right: 8px;
+        }
+
+        .navbar-premium .dropdown-divider {
+            border-color: rgba(201, 168, 76, 0.1);
+            margin: 6px 0;
+        }
+
+        /* User Avatar */
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #c9a84c, #b8953a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            margin-right: 8px;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(201, 168, 76, 0.3);
+        }
+
+        .navbar-premium .dropdown-toggle {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-premium .dropdown-toggle::after {
+            margin-left: 6px;
+        }
+
+        /* Navbar Toggler */
+        .navbar-toggler {
+            border: none;
+            padding: 8px;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* ============ FLASH MESSAGES ============ */
+        .flash-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 9999;
+            max-width: 420px;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        .flash-container .alert {
+            pointer-events: auto;
+            padding: 16px 20px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            font-weight: 500;
+            border: none;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            animation: slideInRight 0.5s ease;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flash-container .alert-success {
+            background: rgba(46, 125, 50, 0.12);
+            color: #1b5e20;
+            border-left: 4px solid #2e7d32;
+        }
+
+        .flash-container .alert-danger {
+            background: rgba(198, 40, 40, 0.12);
+            color: #b71c1c;
+            border-left: 4px solid #c62828;
+        }
+
+        .flash-container .alert-warning {
+            background: rgba(201, 168, 76, 0.15);
+            color: #7a6a2a;
+            border-left: 4px solid #c9a84c;
+        }
+
+        .flash-container .alert-info {
+            background: rgba(33, 150, 243, 0.12);
+            color: #0d47a1;
+            border-left: 4px solid #1976d2;
+        }
+
+        .flash-container .btn-close {
+            margin-left: auto;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        .flash-container .btn-close:hover {
+            opacity: 1;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ============ PREMIUM FOOTER ============ */
+        .footer-premium {
+            background: linear-gradient(135deg, #1a1a2e, #2a2a4e);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 40px 0 20px;
+            margin-top: 50px;
+            border-top: 1px solid rgba(201, 168, 76, 0.08);
+        }
+
+        .footer-premium h5 {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+        }
+
+        .footer-premium h5 i {
+            color: #c9a84c;
+            margin-right: 8px;
+        }
+
+        .footer-premium a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-premium a:hover {
+            color: #c9a84c;
+            transform: translateX(4px);
+        }
+
+        .footer-premium ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-premium ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-premium .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            margin-right: 6px;
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .footer-premium .social-icons a:hover {
+            background: #c9a84c;
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(201, 168, 76, 0.3);
+        }
+
+        .footer-premium hr {
+            border-color: rgba(255, 255, 255, 0.05);
+            margin: 25px 0 20px;
+        }
+
+        .footer-premium .footer-bottom {
+            font-size: 0.85rem;
+        }
+
+        .footer-premium .footer-bottom .heart {
+            color: #c9a84c;
+        }
+
+        /* ============ CARD PREMIUM ============ */
+        .card-premium {
+            background: #fff;
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .card-premium:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ============ BUTTONS ============ */
+        .btn-gold {
+            background: linear-gradient(135deg, #c9a84c, #b8953a);
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(201, 168, 76, 0.35);
+            color: #fff;
+        }
+
+        .btn-outline-gold {
+            background: transparent;
+            color: #c9a84c;
+            border: 2px solid #c9a84c;
+            padding: 10px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-gold:hover {
+            background: #c9a84c;
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(201, 168, 76, 0.2);
+        }
+
+        /* ============ ANIMATIONS ============ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* ============ SCROLLBAR ============ */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f0ece4;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c9a84c;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b8953a;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 991px) {
+            .navbar-premium .navbar-nav {
+                padding-top: 10px;
+            }
+
+            .navbar-premium .nav-link {
+                padding: 8px 12px !important;
+            }
+
+            .flash-container {
+                top: 70px;
+                right: 10px;
+                left: 10px;
+                max-width: 100%;
+            }
+
+            .footer-premium {
+                text-align: center;
+            }
+
+            .footer-premium .social-icons {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-premium .navbar-brand {
+                font-size: 1.1rem;
+            }
+
+            .footer-premium .row > div {
+                margin-bottom: 25px;
+            }
+        }
+
+        /* ============ BADGE PREMIUM ============ */
+        .badge-premium {
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .badge-premium.gold {
+            background: #c9a84c;
+            color: #fff;
+        }
+
+        .badge-premium.navy {
+            background: #1a1a2e;
+            color: #fff;
+        }
+
+        .badge-premium.success {
+            background: #28a745;
+            color: #fff;
+        }
+
+        .badge-premium.warning {
+            background: #ffc107;
+            color: #1a1a2e;
+        }
+
+        .badge-premium.danger {
+            background: #dc3545;
+            color: #fff;
+        }
+
+        /* ============ TABLE PREMIUM ============ */
+        .table-premium {
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .table-premium thead {
+            background: #f8f0e0;
+        }
+
+        .table-premium thead th {
+            font-weight: 600;
+            color: #4a3a2a;
+            border: none;
+            padding: 14px 16px;
+        }
+
+        .table-premium tbody td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #f0ece4;
+            color: #4a3a2a;
+        }
+
+        .table-premium tbody tr:hover {
+            background: rgba(201, 168, 76, 0.04);
+        }
+
+        /* ============ PROGRESS BAR ============ */
+        .progress-premium {
+            height: 8px;
+            border-radius: 10px;
+            background: #f0ece4;
+            overflow: hidden;
+        }
+
+        .progress-premium .progress-bar {
+            background: linear-gradient(90deg, #c9a84c, #b8953a);
+            border-radius: 10px;
+            transition: width 0.8s ease;
+        }
+
+        /* ============ EMPTY STATE ============ */
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #d0c8b8;
+            margin-bottom: 16px;
+        }
+
+        .empty-state h5 {
+            color: #4a3a2a;
+            font-weight: 700;
+        }
+
+        .empty-state p {
+            color: #aaa090;
+        }
+
+        /* ============ LOADING SPINNER ============ */
+        .spinner-premium {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(201, 168, 76, 0.15);
+            border-top: 4px solid #c9a84c;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ============ FORM PREMIUM ============ */
+        .form-control-premium {
+            border: 2px solid #edebe6;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: #fafaf8;
+        }
+
+        .form-control-premium:focus {
+            border-color: #c9a84c;
+            box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.08);
+            background: #fff;
+        }
+
+        .form-label-premium {
+            font-weight: 600;
+            color: #4a3a2a;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+        }
+
+        /* ============ BLINK DOT ============ */
+        .blink-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #dc3545;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+    </style>
+
+    <!-- ✅ ONLY ONE extra_css BLOCK -->
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- ============ PREMIUM NAVBAR ============ -->
+    <nav class="navbar navbar-expand-lg navbar-premium">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-graduation-cap"></i> EduConnect
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Navigation Menu -->
+                <ul class="navbar-nav me-auto">
+                    {% if current_user.is_authenticated %}
+                        {% if current_user.role == 'admin' %}
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_dashboard') }}"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_users') }}"><i class="fas fa-users"></i> Users</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_courses') }}"><i class="fas fa-book"></i> Courses</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_batches') }}"><i class="fas fa-layer-group"></i> Batches</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_reports') }}"><i class="fas fa-file-alt"></i> Reports</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_certificates') }}"><i class="fas fa-certificate"></i> Certificates</a></li>
+
+                        {% elif current_user.role == 'trainer' %}
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('trainer_dashboard') }}"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('create_course_trainer') }}"><i class="fas fa-plus-circle"></i> Create Course</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('trainer_materials') }}"><i class="fas fa-file-alt"></i> Materials</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('trainer_assignments') }}"><i class="fas fa-tasks"></i> Assignments</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('trainer_quizzes') }}"><i class="fas fa-question-circle"></i> Quizzes</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('trainer_attendance') }}"><i class="fas fa-calendar-check"></i> Attendance</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('trainer_students_list') }}"><i class="fas fa-user-graduate"></i> Students</a></li>
+
+                        {% elif current_user.role == 'student' %}
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('student_dashboard') }}"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('student_courses') }}"><i class="fas fa-search"></i> Browse Courses</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('student_schedule') }}"><i class="fas fa-calendar-alt"></i> Schedule</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('student_notes') }}"><i class="fas fa-file-download"></i> Notes</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('student_assignments') }}"><i class="fas fa-tasks"></i> Assignments</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('student_quizzes') }}"><i class="fas fa-question-circle"></i> Quiz</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('student_marks') }}"><i class="fas fa-percent"></i> Marks</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('student_attendance') }}"><i class="fas fa-calendar-check"></i> Attendance</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('student_certificates_status') }}"><i class="fas fa-certificate"></i>My Certificates</a></li>
+                        {% endif %}
+                    {% endif %}
+                </ul>
+
+                <!-- Admin Dropdown Menu -->
+                {% if current_user.is_authenticated and current_user.role == 'admin' %}
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-users-cog"></i> Admin Panel
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="{{ url_for('admin_dashboard') }}">
+                                <i class="fas fa-chart-pie"></i> Dashboard
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{{ url_for('admin_interview_dashboard') }}">
+                                <i class="fas fa-users"></i> Interview Dashboard
+                            </a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('admin_pending_trainers_interviews') }}">
+                                <i class="fas fa-clock"></i> Pending Trainers
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{{ url_for('admin_users') }}">
+                                <i class="fas fa-user-cog"></i> Manage Users
+                            </a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('admin_courses') }}">
+                                <i class="fas fa-book"></i> Manage Courses
+                            </a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('admin_batches') }}">
+                                <i class="fas fa-layer-group"></i> Manage Batches
+                            </a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('admin_reports') }}">
+                                <i class="fas fa-file-alt"></i> Reports
+                            </a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('admin_trainer_students') }}">
+                                <i class="fas fa-users"></i> Trainer Students
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+                {% endif %}
+
+                <!-- Right Side - User Menu -->
+                <ul class="navbar-nav">
+                    {% if current_user.is_authenticated %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                                <div class="user-avatar">{{ current_user.name[0]|upper }}</div>
+                                <span style="color: #fff; font-weight: 500;">{{ current_user.name }}</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <a class="dropdown-item" href="{{ url_for('profile') }}">
+                                        <i class="fas fa-user"></i> My Profile
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="{{ url_for('change_password') }}">
+                                        <i class="fas fa-key"></i> Change Password
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item text-danger" href="{{ url_for('logout') }}">
+                                        <i class="fas fa-sign-out-alt"></i> Logout
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+                        <li class="nav-item"><a class="nav-link btn-gold px-4 py-2" href="{{ url_for('register') }}" style="border-radius: 50px;"><i class="fas fa-user-plus"></i> Register</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ FLASH MESSAGES ============ -->
+    <div class="flash-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        <i class="fas fa-{% if category == 'success' %}check-circle{% elif category == 'danger' %}exclamation-circle{% elif category == 'warning' %}exclamation-triangle{% else %}info-circle{% endif %}"></i>
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main>
+        <div class="container py-4">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- ============ PREMIUM FOOTER ============ -->
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5><i class="fas fa-graduation-cap"></i> EduConnect Hub</h5>
+                    <p style="font-size: 0.9rem; line-height: 1.6; max-width: 350px;">
+                        Empowering education through technology. Learn, teach, and grow with us.
+                    </p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right" style="font-size: 0.6rem; margin-right: 6px;"></i> About Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right" style="font-size: 0.6rem; margin-right: 6px;"></i> Contact</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right" style="font-size: 0.6rem; margin-right: 6px;"></i> Support</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right" style="font-size: 0.6rem; margin-right: 6px;"></i> Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5>For Students</h5>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right" style="font-size: 0.6rem; margin-right: 6px;"></i> Browse Courses</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right" style="font-size: 0.6rem; margin-right: 6px;"></i> My Learning</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right" style="font-size: 0.6rem; margin-right: 6px;"></i> Certificates</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right" style="font-size: 0.6rem; margin-right: 6px;"></i> Help Center</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5><i class="fas fa-envelope"></i> Newsletter</h5>
+                    <p style="font-size: 0.9rem;">Subscribe for updates and new courses.</p>
+                    <div class="input-group" style="max-width: 350px;">
+                        <input type="email" class="form-control" placeholder="Your email address" 
+                               style="border-radius: 12px 0 0 12px; border: none; padding: 12px 16px;">
+                        <button class="btn btn-gold" style="border-radius: 0 12px 12px 0; padding: 12px 20px;">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="footer-bottom text-center">
+                <p style="margin: 0;">
+                    &copy; 2026 <strong style="color: #c9a84c;">EduConnect Hub</strong>. All rights reserved. 
+                    Made with <span class="heart">❤️</span> by EduConnect Team
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ SCRIPTS ============ -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    <script>
+        // Auto dismiss flash messages after 5 seconds
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                document.querySelectorAll('.flash-container .alert').forEach(function(el) {
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateX(50px)';
+                    el.style.transition = 'all 0.5s ease';
+                    setTimeout(function() {
+                        el.remove();
+                    }, 500);
+                });
+            }, 5000);
+
+            // Navbar active state
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.navbar-premium .nav-link').forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (href && href !== '#' && currentPath === href) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Auto close mobile navbar on link click
+            document.querySelectorAll('.navbar-premium .nav-link').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    const navbar = document.getElementById('navbarNav');
+                    if (navbar.classList.contains('show')) {
+                        const toggler = document.querySelector('.navbar-toggler');
+                        toggler.click();
+                    }
+                });
+            });
+        });
+    </script>
+
+    <!-- ✅ ONLY ONE extra_js BLOCK -->
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

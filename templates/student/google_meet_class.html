@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Join Google Meet{% endblock %}
+{% block extra_css %}
+<style>
+    .meet-student-container {
+        background: linear-gradient(135deg, #34a853 0%, #4285f4 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        margin-top: 20px;
+    }
+    .meet-student-container h2 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+    .meet-student-container .btn-join {
+        padding: 15px 50px;
+        font-size: 1.5rem;
+        border-radius: 50px;
+        background: #ffffff;
+        color: #4285f4;
+        border: none;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .meet-student-container .btn-join:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <div class="meet-student-container">
+        <h2><i class="fab fa-google"></i> Join Google Meet Class</h2>
+        <p><strong>Topic:</strong> {{ session.topic }}</p>
+        <p><strong>Course:</strong> {{ session.batch.course.title }}</p>
+        <p><span class="badge bg-danger"><i class="fas fa-circle"></i> LIVE</span></p>
+        
+        <a href="{{ google_link }}" target="_blank" class="btn-join">
+            <i class="fab fa-google"></i> 🎯 Join Class on Google Meet
+        </a>
+        <br><br>
+        <p class="text-light">
+            <small>Click the button above to join the class on Google Meet.</small>
+        </p>
+    </div>
+
+    <div class="text-center mt-3">
+        <button class="btn btn-danger" onclick="leaveClass()">
+            <i class="fas fa-sign-out-alt"></i> Leave Class
+        </button>
+    </div>
+</div>
+
+<script>
+function leaveClass() {
+    if (confirm('Are you sure you want to leave the class?')) {
+        window.location.href = '{{ url_for("student_dashboard") }}';
+    }
+}
+</script>
+
+{% endblock %}

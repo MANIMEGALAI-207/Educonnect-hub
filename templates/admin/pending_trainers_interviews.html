@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Pending Trainers{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold" style="color: #1a1a2e;">
+            <i class="fas fa-users" style="color: #c9a84c;"></i> Pending Trainers Review
+        </h2>
+        <span class="badge rounded-pill px-3 py-2" style="background: #c9a84c; color: #fff;">
+            {{ trainer_data|length }} pending
+        </span>
+    </div>
+
+    {% if trainer_data %}
+        <div class="row g-4">
+            {% for item in trainer_data %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 h-100" style="border: 1px solid #f0e8d8;">
+                    <div class="card-body p-4">
+                        <!-- Trainer Info -->
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center me-3" 
+                                 style="width: 55px; height: 55px; background: linear-gradient(135deg, #c9a84c, #b8953a);">
+                                <span class="fw-bold fs-4" style="color: #fff;">
+                                    {{ item.trainer.name[0]|upper if item.trainer.name else 'T' }}
+                                </span>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-0" style="color: #1a1a2e;">
+                                    {{ item.trainer.name }}
+                                </h5>
+                                <small style="color: #7a6a5a;">
+                                    <i class="fas fa-envelope me-1"></i> {{ item.trainer.email }}
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Details -->
+                        <div class="mb-3">
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <small class="text-muted">Qualification</small>
+                                    <p class="fw-bold mb-0" style="color: #1a1a2e; font-size: 0.85rem;">
+                                        {{ item.trainer.qualification or 'N/A' }}
+                                    </p>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted">Expertise</small>
+                                    <p class="fw-bold mb-0" style="color: #1a1a2e; font-size: 0.85rem;">
+                                        {{ item.trainer.expertise or 'N/A' }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Status -->
+                        <div class="mb-3">
+                            {% if item.has_interview %}
+                                {% if item.status == 'scheduled' %}
+                                    <span class="badge rounded-pill px-3 py-2" style="background: #ffc107; color: #1a1a2e;">
+                                        ⏳ Interview Scheduled
+                                    </span>
+                                {% elif item.status == 'completed' %}
+                                    <span class="badge rounded-pill px-3 py-2" style="background: #28a745; color: #fff;">
+                                        ✅ Interview Completed
+                                    </span>
+                                {% else %}
+                                    <span class="badge rounded-pill px-3 py-2" style="background: #dc3545; color: #fff;">
+                                        ❌ {{ item.status|title }}
+                                    </span>
+                                {% endif %}
+                            {% else %}
+                                <span class="badge rounded-pill px-3 py-2" style="background: #ffc107; color: #1a1a2e;">
+                                    <i class="fas fa-clock me-1"></i> No Interview
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="d-flex gap-2 flex-wrap">
+                            <a href="{{ url_for('admin_interview_schedule', trainer_id=item.trainer.id) }}" 
+                               class="btn rounded-pill px-3" style="background: #c9a84c; color: #fff; border: none;">
+                                <i class="fas fa-calendar-plus me-1"></i> 
+                                {% if item.has_interview %}Reschedule{% else %}Schedule{% endif %}
+                            </a>
+                            <a href="{{ url_for('admin_interview_feedback_professional', trainer_id=item.trainer.id) }}" 
+                               class="btn rounded-pill px-3" style="background: #1a1a2e; color: #fff; border: none;">
+                                <i class="fas fa-edit me-1"></i> Feedback
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card border-0 shadow-sm rounded-4" style="border: 1px solid #f0e8d8;">
+            <div class="card-body text-center py-5">
+                <i class="fas fa-check-circle fa-4x mb-3" style="color: #28a745;"></i>
+                <h4 style="color: #1a1a2e;">No Pending Trainers</h4>
+                <p style="color: #7a6a5a;">All trainers have been reviewed.</p>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

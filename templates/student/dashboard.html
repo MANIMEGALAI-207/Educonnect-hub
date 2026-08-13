@@ -1,0 +1,401 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Welcome Banner -->
+    <div class="card-premium p-4 mb-4 animate-fade-in" style="background: linear-gradient(135deg, #c9a84c, #b8953a); color: #fff; border-radius: 24px; border: none;">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="fw-bold mb-2" style="font-size: 2rem;">
+                    🎓 Welcome back, {{ current_user.name }}!
+                </h1>
+                <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem;">
+                    Continue your learning journey and grow your skills.
+                </p>
+            </div>
+            <div class="col-md-4 text-end">
+                <span class="badge px-4 py-2" style="background: rgba(255,255,255,0.2); color: #fff; font-size: 1rem; border-radius: 50px;">
+                    <i class="fas fa-calendar-alt me-2"></i> {{ now.strftime('%B %d, %Y') if now else '' }}
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3 col-6">
+            <div class="card-premium p-3 text-center animate-fade-in" style="animation-delay: 0.1s;">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 style="color: #7a6a5a; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Enrolled</h6>
+                        <h3 class="fw-bold" style="color: #1a1a2e;">{{ enrollments|length }}</h3>
+                    </div>
+                    <div class="rounded-circle p-3" style="background: rgba(201, 168, 76, 0.12);">
+                        <i class="fas fa-book-open fa-2x" style="color: #c9a84c;"></i>
+                    </div>
+                </div>
+                <small style="color: #aaa090;">Active courses</small>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card-premium p-3 text-center animate-fade-in" style="animation-delay: 0.2s;">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 style="color: #7a6a5a; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Completed</h6>
+                        <h3 class="fw-bold" style="color: #1a1a2e;">{{ enrollments|selectattr('progress', 'ge', 100)|list|length }}</h3>
+                    </div>
+                    <div class="rounded-circle p-3" style="background: rgba(40, 167, 69, 0.12);">
+                        <i class="fas fa-check-circle fa-2x" style="color: #28a745;"></i>
+                    </div>
+                </div>
+                <small style="color: #aaa090;">Courses completed</small>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card-premium p-3 text-center animate-fade-in" style="animation-delay: 0.3s;">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 style="color: #7a6a5a; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">In Progress</h6>
+                        <h3 class="fw-bold" style="color: #1a1a2e;">{{ enrollments|selectattr('progress', 'lt', 100)|selectattr('progress', 'gt', 0)|list|length }}</h3>
+                    </div>
+                    <div class="rounded-circle p-3" style="background: rgba(255, 193, 7, 0.12);">
+                        <i class="fas fa-spinner fa-2x" style="color: #ffc107;"></i>
+                    </div>
+                </div>
+                <small style="color: #aaa090;">Ongoing courses</small>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card-premium p-3 text-center animate-fade-in" style="animation-delay: 0.4s;">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 style="color: #7a6a5a; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Average Progress</h6>
+                        <h3 class="fw-bold" style="color: #1a1a2e;">
+                            {% set total_progress = enrollments|sum(attribute='progress') %}
+                            {% if enrollments|length > 0 %}
+                                {{ (total_progress / enrollments|length)|round|int }}%
+                            {% else %}
+                                0%
+                            {% endif %}
+                        </h3>
+                    </div>
+                    <div class="rounded-circle p-3" style="background: rgba(201, 168, 76, 0.12);">
+                        <i class="fas fa-chart-line fa-2x" style="color: #c9a84c;"></i>
+                    </div>
+                </div>
+                <small style="color: #aaa090;">Overall progress</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Quick Links -->
+    <div class="card-premium p-3 mb-4 animate-fade-in" style="animation-delay: 0.5s;">
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{{ url_for('profile') }}" class="btn-gold btn-sm px-4 py-2">
+                <i class="fas fa-user me-2"></i> Profile
+            </a>
+            <a href="{{ url_for('student_courses') }}" class="btn-outline-gold btn-sm px-4 py-2">
+                <i class="fas fa-book me-2"></i> Courses
+            </a>
+            <a href="{{ url_for('student_schedule') }}" class="btn-outline-gold btn-sm px-4 py-2">
+                <i class="fas fa-calendar-alt me-2"></i> Schedule
+            </a>
+            <a href="{{ url_for('student_notes') }}" class="btn-outline-gold btn-sm px-4 py-2">
+                <i class="fas fa-file-download me-2"></i> Notes
+            </a>
+            <a href="{{ url_for('student_assignments') }}" class="btn-outline-gold btn-sm px-4 py-2">
+                <i class="fas fa-tasks me-2"></i> Assignments
+            </a>
+            <a href="{{ url_for('student_quizzes') }}" class="btn-outline-gold btn-sm px-4 py-2">
+                <i class="fas fa-question-circle me-2"></i> Quiz
+            </a>
+            <a href="{{ url_for('student_marks') }}" class="btn-outline-gold btn-sm px-4 py-2">
+                <i class="fas fa-percent me-2"></i> Marks
+            </a>
+            <a href="{{ url_for('student_attendance') }}" class="btn-outline-gold btn-sm px-4 py-2">
+                <i class="fas fa-calendar-check me-2"></i> Attendance
+            </a>
+            
+        </div>
+    </div>
+
+    <!-- Live Alert -->
+    {% set has_live = false %}
+    {% set live_session = None %}
+    {% for enrollment in enrollments %}
+        {% for batch in enrollment.course.batches %}
+            {% for session in batch.sessions %}
+                {% if session.status == 'live' %}
+                    {% set has_live = true %}
+                    {% set live_session = session %}
+                {% endif %}
+            {% endfor %}
+        {% endfor %}
+    {% endfor %}
+
+    {% if has_live %}
+        <div class="alert mb-4 animate-fade-in" style="background: rgba(220, 53, 69, 0.08); border: 2px solid #dc3545; border-radius: 16px; padding: 16px 20px;">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                    <h5 class="fw-bold mb-1" style="color: #dc3545;">
+                        <span class="blink-dot me-2"></span> 🔴 LIVE CLASS NOW!
+                    </h5>
+                    <p class="mb-0" style="color: #1a1a2e;">
+                        <strong>{{ live_session.topic }}</strong> • {{ live_session.batch.course.title }}
+                    </p>
+                </div>
+                <a href="{{ url_for('join_live_class', session_id=live_session.id) }}" 
+                   class="btn-gold px-4 py-2">
+                    <i class="fas fa-video me-2"></i> Join Now
+                </a>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert mb-4 animate-fade-in" style="background: rgba(201, 168, 76, 0.08); border: 2px solid #c9a84c; border-radius: 16px; padding: 16px 20px;">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-info-circle me-3" style="color: #c9a84c; font-size: 1.2rem;"></i>
+                <span style="color: #7a6a5a;">No live classes at the moment. Check your schedule for upcoming sessions.</span>
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- My Enrollments -->
+    <div class="card-premium animate-fade-in" style="animation-delay: 0.6s;">
+        <div class="card-header bg-transparent border-0 py-3">
+            <h5 class="fw-bold mb-0" style="color: #1a1a2e;">
+                <i class="fas fa-book-open me-2" style="color: #c9a84c;"></i> My Enrollments
+            </h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-premium table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-4 py-3">#</th>
+                            <th class="py-3">Course</th>
+                            <th class="py-3">Progress</th>
+                            <th class="py-3">Status</th>
+                            <th class="py-3 pe-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for enrollment in enrollments %}
+                        <tr>
+                            <td class="ps-4">{{ loop.index }}</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="user-avatar me-2" style="width: 36px; height: 36px; font-size: 0.85rem; background: linear-gradient(135deg, #c9a84c, #b8953a);">
+                                        {{ enrollment.course.title[0]|upper }}
+                                    </div>
+                                    <div>
+                                        <strong style="color: #1a1a2e;">{{ enrollment.course.title }}</strong>
+                                        <br>
+                                        <small style="color: #aaa090;">{{ enrollment.course.category or 'General' }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="progress-premium" style="width: 100px;">
+                                        <div class="progress-bar" style="width: {{ enrollment.progress }}%;">
+                                        </div>
+                                    </div>
+                                    <span class="fw-bold" style="color: #1a1a2e; font-size: 0.85rem; min-width: 45px;">
+                                        {{ enrollment.progress }}%
+                                    </span>
+                                </div>
+                            </td>
+                            <td>
+                                {% if enrollment.progress >= 100 %}
+                                    <span class="badge-premium success px-3 py-2">
+                                        ✅ Completed
+                                    </span>
+                                {% else %}
+                                    <span class="badge-premium gold px-3 py-2">
+                                        {{ enrollment.status|title }}
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td class="pe-4">
+                                <div class="d-flex gap-2">
+                                    <a href="{{ url_for('student_course_detail_view', course_id=enrollment.course.id) }}" 
+                                       class="btn btn-sm rounded-pill px-3" style="background: #c9a84c; color: #fff; border: none;">
+                                        <i class="fas fa-eye me-1"></i> View
+                                    </a>
+                                    <form method="POST" action="{{ url_for('delete_enrollment', enrollment_id=enrollment.id) }}" 
+                                          style="display:inline;" 
+                                          onsubmit="return confirm('Are you sure you want to drop this course?');">
+                                        <button type="submit" class="btn btn-sm rounded-pill px-3" style="background: #dc3545; color: #fff; border: none;">
+                                            <i class="fas fa-trash me-1"></i> Drop
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+                                <div class="empty-state">
+                                    <i class="fas fa-book-open"></i>
+                                    <h5>No Enrollments Yet</h5>
+                                    <p>Browse courses and start your learning journey today!</p>
+                                    <a href="{{ url_for('student_courses') }}" class="btn-gold mt-2">
+                                        <i class="fas fa-search me-2"></i> Browse Courses
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer bg-transparent border-0 py-3">
+            <small style="color: #aaa090;">{{ enrollments|length }} enrollments</small>
+        </div>
+    </div>
+</div>
+
+<!-- CSS for Premium UI -->
+<style>
+    .blink-dot {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        background: #dc3545;
+        border-radius: 50%;
+        animation: blink 1s infinite;
+    }
+    @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.2; }
+    }
+    .card-premium {
+        background: #fff;
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        transition: all 0.4s ease;
+        overflow: hidden;
+    }
+    .card-premium:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+    }
+    .animate-fade-in {
+        animation: fadeInUp 0.6s ease forwards;
+    }
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .btn-gold {
+        background: linear-gradient(135deg, #c9a84c, #b8953a);
+        color: #fff;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+    }
+    .btn-gold:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(201, 168, 76, 0.35);
+        color: #fff;
+    }
+    .btn-outline-gold {
+        background: transparent;
+        color: #c9a84c;
+        border: 2px solid #c9a84c;
+        padding: 8px 20px;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+    }
+    .btn-outline-gold:hover {
+        background: #c9a84c;
+        color: #fff;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(201, 168, 76, 0.2);
+    }
+    .btn-sm {
+        font-size: 0.8rem;
+        padding: 6px 14px;
+    }
+    .user-avatar {
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+    .badge-premium {
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.75rem;
+    }
+    .badge-premium.gold { background: #c9a84c; color: #fff; }
+    .badge-premium.success { background: #28a745; color: #fff; }
+    .badge-premium.navy { background: #1a1a2e; color: #fff; }
+    .badge-premium.warning { background: #ffc107; color: #1a1a2e; }
+    .progress-premium {
+        height: 8px;
+        border-radius: 10px;
+        background: #f0ece4;
+        overflow: hidden;
+    }
+    .progress-premium .progress-bar {
+        background: linear-gradient(90deg, #c9a84c, #b8953a);
+        border-radius: 10px;
+        transition: width 0.8s ease;
+        height: 100%;
+    }
+    .table-premium {
+        border-radius: 16px;
+        overflow: hidden;
+    }
+    .table-premium thead {
+        background: #f8f0e0;
+    }
+    .table-premium thead th {
+        font-weight: 600;
+        color: #4a3a2a;
+        border: none;
+        padding: 14px 16px;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+    .table-premium tbody td {
+        padding: 14px 16px;
+        border-bottom: 1px solid #f0ece4;
+        color: #4a3a2a;
+    }
+    .table-premium tbody tr:hover {
+        background: rgba(201, 168, 76, 0.04);
+    }
+    .empty-state i {
+        font-size: 4rem;
+        color: #d0c8b8;
+        margin-bottom: 16px;
+    }
+    .empty-state h5 {
+        color: #4a3a2a;
+        font-weight: 700;
+    }
+    .empty-state p {
+        color: #aaa090;
+    }
+</style>
+{% endblock %}

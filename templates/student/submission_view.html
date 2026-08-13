@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Back Button -->
+    <div class="mb-3">
+        <a href="{{ url_for('student_assignments') }}" class="btn rounded-pill px-4 py-2" style="background: #c9a84c; color: #fff; border: none;">
+            <i class="fas fa-arrow-left me-2"></i> Back to Assignments
+        </a>
+    </div>
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h1 class="fw-bold" style="color: #1a1a2e; font-size: 1.8rem;">
+                <i class="fas fa-file-alt" style="color: #c9a84c;"></i> Submission Details
+            </h1>
+            <p style="color: #6c757d;">{{ assignment.title }}</p>
+        </div>
+        <div>
+            <!-- ✅ Gold Badge - No Green -->
+            <span class="badge px-4 py-2 rounded-pill" style="background: #c9a84c; color: #fff; font-size: 0.9rem;">
+                <i class="fas fa-check-circle me-1"></i> 
+                {{ submission.status|title }}
+            </span>
+        </div>
+    </div>
+
+    <!-- Submission Card -->
+    <div class="card border-0 shadow-sm rounded-4" style="border: 1px solid #e9ecef;">
+        <div class="card-body p-4">
+            <!-- Info Grid -->
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="info-item">
+                        <label style="color: #6c757d; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Course</label>
+                        <p class="fw-bold mb-0" style="color: #1a1a2e;">{{ assignment.course.title if assignment.course else 'N/A' }}</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-item">
+                        <label style="color: #6c757d; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Submitted</label>
+                        <p class="fw-bold mb-0" style="color: #1a1a2e;">{{ submission.submitted_at.strftime('%Y-%m-%d %H:%M') if submission.submitted_at else 'N/A' }}</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-item">
+                        <label style="color: #6c757d; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Status</label>
+                        <p class="mb-0">
+                            <!-- ✅ Gold Badge - No Green -->
+                            <span class="badge px-3 py-2 rounded-pill" style="background: #c9a84c; color: #fff;">
+                                <i class="fas fa-check-circle me-1"></i> {{ submission.status|title }}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-item">
+                        <label style="color: #6c757d; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">File</label>
+                        <p class="fw-bold mb-0" style="color: #1a1a2e;">
+                            <i class="fas fa-file me-1" style="color: #c9a84c;"></i>
+                            {{ submission.file_name }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <hr style="border-color: #e9ecef;">
+
+            <!-- Marks Section -->
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="marks-card text-center p-4 rounded-4" style="background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.10);">
+                        <label style="color: #6c757d; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Marks Obtained</label>
+                        <h2 class="fw-bold mb-0" style="color: #1a1a2e;">
+                            {% if submission.status == 'graded' %}
+                                {{ submission.marks_obtained }}
+                            {% else %}
+                                <span style="color: #6c757d;">Not graded yet</span>
+                            {% endif %}
+                        </h2>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="marks-card text-center p-4 rounded-4" style="background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.10);">
+                        <label style="color: #6c757d; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Total Marks</label>
+                        <h2 class="fw-bold mb-0" style="color: #1a1a2e;">{{ assignment.total_marks }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback -->
+            {% if submission.feedback %}
+            <div class="mt-4">
+                <label style="color: #6c757d; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Feedback</label>
+                <div class="feedback-box p-3 rounded-4 mt-1" style="background: #f8f9fa; border-left: 4px solid #c9a84c;">
+                    <p class="mb-0" style="color: #1a1a2e;">{{ submission.feedback }}</p>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Action Buttons -->
+            <div class="mt-4 d-flex gap-2 flex-wrap">
+                <a href="{{ submission.file_url }}" target="_blank" class="btn rounded-pill px-4 py-2" style="background: #c9a84c; color: #fff; border: none;">
+                    <i class="fas fa-download me-1"></i> Download File
+                </a>
+                <a href="{{ url_for('student_assignments') }}" class="btn rounded-pill px-4 py-2" style="background: #f8f9fa; color: #1a1a2e; border: 1px solid #e9ecef;">
+                    <i class="fas fa-arrow-left me-1"></i> Back to Assignments
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn {
+        transition: all 0.3s ease;
+    }
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(201,168,76,0.20);
+    }
+    .rounded-4 { border-radius: 20px !important; }
+    .marks-card {
+        transition: all 0.3s ease;
+    }
+    .marks-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(201,168,76,0.08);
+    }
+    .feedback-box {
+        transition: all 0.3s ease;
+    }
+    .feedback-box:hover {
+        background: #f0f1f3 !important;
+    }
+</style>
+{% endblock %}

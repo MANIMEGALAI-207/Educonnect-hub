@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# Database
+*.db
+*.sqlite3
+*.sqlite
+
+# Flask
+instance/
+.webassets-cache
+.env
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Uploads (keep folder structure)
+static/uploads/*
+!static/uploads/.gitkeep
+static/certificates/*
+!static/certificates/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python package files
+*.egg-info/
+dist/
+build/
+
+# Secret files
+config.py
+secrets.py
+*.pem

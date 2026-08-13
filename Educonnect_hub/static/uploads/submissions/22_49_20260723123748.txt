@@ -1,0 +1,16 @@
+Assignment Submission
+
+Student: Dharun
+Email: dharun@gmail.com
+Assignment: Java Assignment 4: Exception Handling
+Course: Java
+Submitted: 2026-07-13 12:55
+
+This is the submitted assignment file.
+
+--- Assignment Content ---
+I have completed this assignment.
+Here is my work.
+
+Thank you,
+Dharun

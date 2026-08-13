@@ -1,0 +1,16 @@
+Assignment Submission
+
+Student: Revathi
+Email: revathi@gmail.com
+Assignment: ML Assignment 1: Introduction
+Course: Machine Learning
+Submitted: 2026-07-11 12:26
+
+This is the submitted assignment file.
+
+--- Assignment Content ---
+I have completed this assignment.
+Here is my work.
+
+Thank you,
+Revathi

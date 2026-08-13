@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Back Button -->
+    <div class="mb-3">
+        <a href="{{ url_for('trainer_dashboard') }}" class="btn rounded-pill px-4 py-2" style="background: #c9a84c; color: #fff; border: none;">
+            <i class="fas fa-arrow-left me-2"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h1 class="fw-bold" style="color: #1a1a2e; font-size: 1.8rem;">
+                <i class="fas fa-plus-circle" style="color: #c9a84c;"></i> Create New Course
+            </h1>
+            <p style="color: #6c757d;">Create a new course and share your knowledge</p>
+        </div>
+        <div>
+            <span class="badge px-4 py-2 rounded-pill" style="background: #c9a84c; color: #fff;">
+                <i class="fas fa-file-alt me-1"></i> New Course
+            </span>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Form Column -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4" style="border: 1px solid #e9ecef;">
+                <div class="card-header bg-transparent border-0 py-3">
+                    <h5 class="fw-bold mb-0" style="color: #1a1a2e;"><i class="fas fa-info-circle me-2" style="color: #c9a84c;"></i> Course Details</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('create_course_trainer') }}">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" style="color: #1a1a2e;">Course Title</label>
+                            <input type="text" class="form-control rounded-pill" name="title" placeholder="e.g., Python Programming Basics" required style="border-color: #e9ecef; padding: 10px 18px;">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" style="color: #1a1a2e;">Category</label>
+                            <input type="text" class="form-control rounded-pill" name="category" placeholder="e.g., Programming, Design" style="border-color: #e9ecef; padding: 10px 18px;">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" style="color: #1a1a2e;">Recommendation Price (₹)</label>
+                            <div class="input-group">
+                                <span class="input-group-text rounded-start-pill" style="border-color: #e9ecef; background: rgba(201,168,76,0.06); color: #c9a84c; font-weight: 600;">
+                                    <i class="fas fa-rupee-sign"></i>
+                                </span>
+                                <input type="number" class="form-control rounded-end-pill" name="price" placeholder="0" step="0.01" min="0" value="0" style="border-color: #e9ecef; padding: 10px 18px;">
+                            </div>
+                        </div>
+                        <!-- ✅ NEW: Course Duration Field -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" style="color: #1a1a2e;">Course Duration</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control rounded-start-pill" name="duration" placeholder="e.g., 10" min="1" value="10" style="border-color: #e9ecef; padding: 10px 18px;">
+                                <span class="input-group-text rounded-end-pill" style="border-color: #e9ecef; background: rgba(201,168,76,0.06); color: #c9a84c; font-weight: 600;">Hours</span>
+                            </div>
+                            <small style="color: #6c757d;">Total course duration in hours</small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" style="color: #1a1a2e;">Description</label>
+                            <textarea class="form-control rounded-4" name="description" rows="4" placeholder="Describe what students will learn..." style="border-color: #e9ecef; padding: 10px 18px;"></textarea>
+                        </div>
+
+                        <div class="alert rounded-4 d-flex align-items-start gap-3 border-0" style="background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.08);">
+                            <i class="fas fa-info-circle" style="color: #c9a84c; font-size: 1.2rem; margin-top: 2px;"></i>
+                            <div style="color: #6c757d; font-size: 0.95rem;">
+                                <strong>Note:</strong> Your course will be submitted for admin approval before it goes live. 
+                                You'll be notified once approved.
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2 mt-4">
+                            <a href="{{ url_for('trainer_dashboard') }}" class="btn rounded-pill px-5 py-2" style="background: #e9ecef; color: #6c757d; border: none;">
+                                <i class="fas fa-times me-1"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn rounded-pill px-5 py-2 fw-bold" style="background: #c9a84c; color: #fff; border: none;">
+                                <i class="fas fa-save me-1"></i> Create Course
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips Column -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 sticky-top" style="top: 100px; border: 1px solid #e9ecef;">
+                <div class="card-header bg-transparent border-0 py-3">
+                    <h5 class="fw-bold mb-0" style="color: #1a1a2e;"><i class="fas fa-lightbulb me-2" style="color: #c9a84c;"></i> Tips for a Great Course</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="d-flex gap-3 mb-3">
+                            <span class="badge rounded-circle d-flex align-items-center justify-content-center" style="background: #c9a84c; color: #fff; width: 28px; height: 28px; min-width: 28px;">1</span>
+                            <span style="color: #1a1a2e;">Use a clear, descriptive title</span>
+                        </li>
+                        <li class="d-flex gap-3 mb-3">
+                            <span class="badge rounded-circle d-flex align-items-center justify-content-center" style="background: #c9a84c; color: #fff; width: 28px; height: 28px; min-width: 28px;">2</span>
+                            <span style="color: #1a1a2e;">Add a detailed description with learning outcomes</span>
+                        </li>
+                        <li class="d-flex gap-3 mb-3">
+                            <span class="badge rounded-circle d-flex align-items-center justify-content-center" style="background: #c9a84c; color: #fff; width: 28px; height: 28px; min-width: 28px;">3</span>
+                            <span style="color: #1a1a2e;">Set a reasonable price based on course value</span>
+                        </li>
+                        <li class="d-flex gap-3">
+                            <span class="badge rounded-circle d-flex align-items-center justify-content-center" style="background: #c9a84c; color: #fff; width: 28px; height: 28px; min-width: 28px;">4</span>
+                            <span style="color: #1a1a2e;">Choose the right category for better visibility</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ Force CSS - No Blue -->
+<style>
+    .btn {
+        transition: all 0.3s ease;
+    }
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(201,168,76,0.20);
+    }
+    .rounded-4 { border-radius: 20px !important; }
+    .form-control {
+        border: 1px solid #e9ecef;
+        background: #fff;
+        transition: all 0.3s ease;
+        padding: 10px 18px;
+    }
+    .form-control:focus {
+        border-color: #c9a84c;
+        box-shadow: 0 0 0 3px rgba(201,168,76,0.10);
+    }
+    .input-group-text {
+        border-color: #e9ecef;
+    }
+    .sticky-top {
+        position: sticky;
+        top: 100px;
+        z-index: 1;
+    }
+</style>
+{% endblock %}

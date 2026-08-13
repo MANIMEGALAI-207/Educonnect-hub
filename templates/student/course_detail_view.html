@@ -1,0 +1,368 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Back Button -->
+    <div class="mb-3">
+        <a href="{{ url_for('student_dashboard') }}" class="btn rounded-pill px-4 py-2" style="background: #c9a84c; color: #fff; border: none; font-weight: 500;">
+            <i class="fas fa-arrow-left me-2"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h1 class="fw-bold" style="color: #1a1a2e; font-size: 2rem;">
+                <i class="fas fa-book-open me-2" style="color: #c9a84c;"></i> {{ course.title }}
+            </h1>
+            <p style="color: #6c757d;">Course details and learning materials</p>
+        </div>
+        <div>
+            <span class="badge px-4 py-2 rounded-pill" style="background: #c9a84c; color: #fff; font-size: 1rem;">
+                {{ enrollment.progress }}% Complete
+            </span>
+        </div>
+    </div>
+
+    <!-- Course Info Cards - No Blue -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3 col-6">
+            <div class="p-3 text-center rounded-4" style="background: #fff; border: 1px solid #e9ecef; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+                <p style="color: #6c757d; font-size: 0.75rem; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.5px;">Category</p>
+                <h6 class="fw-bold mb-0" style="color: #1a1a2e;">{{ course.category or 'General' }}</h6>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="p-3 text-center rounded-4" style="background: #fff; border: 1px solid #e9ecef; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+                <p style="color: #6c757d; font-size: 0.75rem; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.5px;">Trainer</p>
+                <h6 class="fw-bold mb-0" style="color: #c9a84c;">{{ course.trainer.name if course.trainer else 'N/A' }}</h6>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="p-3 text-center rounded-4" style="background: #fff; border: 1px solid #e9ecef; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+                <p style="color: #6c757d; font-size: 0.75rem; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.5px;">Price</p>
+                <h6 class="fw-bold mb-0" style="color: #1a1a2e;"><i class="fas fa-rupee-sign me-1" style="color: #c9a84c;"></i> {{ course.price }}</h6>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="p-3 text-center rounded-4" style="background: #fff; border: 1px solid #e9ecef; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+                <p style="color: #6c757d; font-size: 0.75rem; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.5px;">Status</p>
+                <h6 class="fw-bold mb-0" style="color: #28a745;">{{ enrollment.status|title }}</h6>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="p-4 rounded-4 mb-4" style="background: #fff; border: 1px solid #e9ecef;">
+        <h6 class="fw-bold mb-2" style="color: #1a1a2e;"><i class="fas fa-chart-line me-2" style="color: #c9a84c;"></i> Your Progress</h6>
+        <div class="progress" style="height: 24px; border-radius: 20px; background: #e9ecef;">
+            <div class="progress-bar rounded-pill" 
+                 style="width: {{ enrollment.progress }}%; background: linear-gradient(90deg, #c9a84c, #b8953a); font-weight: 600; font-size: 0.8rem;">
+                {{ enrollment.progress }}%
+            </div>
+        </div>
+    </div>
+
+    <!-- Description -->
+    <div class="p-4 rounded-4 mb-4" style="background: #fff; border: 1px solid #e9ecef;">
+        <h6 class="fw-bold mb-2" style="color: #1a1a2e;"><i class="fas fa-info-circle me-2" style="color: #c9a84c;"></i> Description</h6>
+        <p style="color: #6c757d; margin-bottom: 0;">{{ course.description or 'No description available.' }}</p>
+    </div>
+
+    <!-- Study Materials - No Blue Header -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4" style="background: #fff; border: 1px solid #e9ecef;">
+        <div class="card-header bg-transparent border-0 py-3">
+            <h6 class="fw-bold mb-0" style="color: #1a1a2e;"><i class="fas fa-file-alt me-2" style="color: #c9a84c;"></i> Study Materials</h6>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead style="background: #f8f9fa;">
+                        <tr>
+                            <th class="ps-4 py-2" style="font-weight: 600; color: #1a1a2e; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">#</th>
+                            <th class="py-2" style="font-weight: 600; color: #1a1a2e; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Title</th>
+                            <th class="py-2" style="font-weight: 600; color: #1a1a2e; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Description</th>
+                            <th class="py-2 pe-4" style="font-weight: 600; color: #1a1a2e; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for material in materials %}
+                        <tr>
+                            <td class="ps-4">{{ loop.index }}</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 30px; height: 30px; background: rgba(201,168,76,0.12);">
+                                        <span class="fw-bold" style="color: #c9a84c; font-size: 0.8rem;">{{ material.title[0]|upper }}</span>
+                                    </div>
+                                    <span style="color: #1a1a2e;">{{ material.title }}</span>
+                                </div>
+                            </td>
+                            <td style="color: #6c757d;">{{ material.description or 'N/A' }}</td>
+                            <td class="pe-4">
+                                <a href="{{ material.file_url }}" target="_blank" class="btn btn-sm rounded-pill px-3" style="background: #c9a84c; color: #fff; border: none;">
+                                    <i class="fas fa-download me-1"></i> Download
+                                </a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center py-3" style="color: #6c757d;">No study materials available</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assignments - No Blue Header -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4" style="background: #fff; border: 1px solid #e9ecef;">
+        <div class="card-header bg-transparent border-0 py-3">
+            <h6 class="fw-bold mb-0" style="color: #1a1a2e;"><i class="fas fa-tasks me-2" style="color: #c9a84c;"></i> Assignments</h6>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead style="background: #f8f9fa;">
+                        <tr>
+                            <th class="ps-4 py-2" style="font-weight: 600; color: #1a1a2e; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">#</th>
+                            <th class="py-2" style="font-weight: 600; color: #1a1a2e; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Title</th>
+                            <th class="py-2" style="font-weight: 600; color: #1a1a2e; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Marks</th>
+                            <th class="py-2" style="font-weight: 600; color: #1a1a2e; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Deadline</th>
+                            <th class="py-2" style="font-weight: 600; color: #1a1a2e; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Status</th>
+                            <th class="py-2 pe-4" style="font-weight: 600; color: #1a1a2e; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for assignment in assignments %}
+                        <tr>
+                            <td class="ps-4">{{ loop.index }}</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 30px; height: 30px; background: rgba(201,168,76,0.12);">
+                                        <span class="fw-bold" style="color: #c9a84c; font-size: 0.8rem;">{{ assignment.title[0]|upper }}</span>
+                                    </div>
+                                    <span style="color: #1a1a2e;">{{ assignment.title }}</span>
+                                </div>
+                            </td>
+                            <td><span class="badge px-3 py-1 rounded-pill" style="background: #f8f9fa; color: #1a1a2e; border: 1px solid #e9ecef;">{{ assignment.total_marks }}</span></td>
+                            <td style="color: #6c757d;">{{ assignment.deadline.strftime('%Y-%m-%d') if assignment.deadline else 'N/A' }}</td>
+                            <td>
+                                {% if assignment.id in assignment_submissions %}
+                                    <span class="badge px-3 py-1 rounded-pill" style="background: #c9a84c; color: #fff;">✅ Completed</span>
+                                {% else %}
+                                    <span class="badge px-3 py-1 rounded-pill" style="background: #f8f9fa; color: #6c757d; border: 1px solid #e9ecef;">Pending</span>
+                                {% endif %}
+                            </td>
+                            <td class="pe-4">
+                                {% if assignment.id in assignment_submissions %}
+                                    <button class="btn btn-sm rounded-pill px-3" style="background: #c9a84c; color:#fff ; border: none;" disabled>Done</button>
+                                {% else %}
+                                    <a href="{{ url_for('student_assignments') }}" class="btn btn-sm rounded-pill px-3" style="background: #c9a84c; color: #fff; border: none;">
+                                        <i class="fas fa-upload me-1"></i> Submit
+                                    </a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-3" style="color: #6c757d;">No assignments available</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quizzes - No Blue Header -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4" style="background: #fff; border: 1px solid #e9ecef;">
+        <div class="card-header bg-transparent border-0 py-3">
+            <h6 class="fw-bold mb-0" style="color: #1a1a2e;"><i class="fas fa-question-circle me-2" style="color: #c9a84c;"></i> Quizzes</h6>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead style="background: #f8f9fa;">
+                        <tr>
+                            <th class="ps-4 py-2" style="font-weight: 600; color: #1a1a2e; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">#</th>
+                            <th class="py-2" style="font-weight: 600; color: #1a1a2e; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Title</th>
+                            <th class="py-2" style="font-weight: 600; color: #1a1a2e; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Marks</th>
+                            <th class="py-2" style="font-weight: 600; color: #1a1a2e; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Duration</th>
+                            <th class="py-2" style="font-weight: 600; color: #1a1a2e; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Status</th>
+                            <th class="py-2 pe-4" style="font-weight: 600; color: #1a1a2e; font-size: 0.8rem; border-bottom: 2px solid #e9ecef;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for quiz in quizzes %}
+                        <tr>
+                            <td class="ps-4">{{ loop.index }}</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 30px; height: 30px; background: rgba(201,168,76,0.12);">
+                                        <span class="fw-bold" style="color: #c9a84c; font-size: 0.8rem;">{{ quiz.title[0]|upper }}</span>
+                                    </div>
+                                    <span style="color: #1a1a2e;">{{ quiz.title }}</span>
+                                </div>
+                            </td>
+                            <td><span class="badge px-3 py-1 rounded-pill" style="background: #f8f9fa; color: #1a1a2e; border: 1px solid #e9ecef;">{{ quiz.total_marks }}</span></td>
+                            <td style="color: #6c757d;">{{ quiz.duration_minutes }} min</td>
+                            <td>
+                                {% if quiz.id in quiz_attempts %}
+                                    <div>
+                                        <span class="badge px-3 py-1 rounded-pill" style="background: #c9a84c; color: #fff;">✅ Completed</span>
+                                        <br>
+                                        <span class="badge px-3 py-1 rounded-pill mt-1" style="background: #f8f9fa; color: #1a1a2e; border: 1px solid #e9ecef;">Score: {{ quiz_attempts[quiz.id].score }}%</span>
+                                    </div>
+                                {% else %}
+                                    <span class="badge px-3 py-1 rounded-pill" style="background: #f8f9fa; color: #1a1a2e; border: 1px solid #e9ecef;">Not Attempted</span>
+                                {% endif %}
+                            </td>
+                            <td class="pe-4">
+                                {% if quiz.id in quiz_attempts %}
+                                    <button class="btn btn-sm rounded-pill px-3" style="background:#c9a84c ; color:#fff ; border: none;" disabled>Done</button>
+                                {% else %}
+                                    <a href="{{ url_for('student_quiz_attend', quiz_id=quiz.id) }}" class="btn btn-sm rounded-pill px-3" style="background: #c9a84c; color: #fff; border: none;">
+                                        <i class="fas fa-play me-1"></i> Start
+                                    </a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-3" style="color: #6c757d;">No quizzes available</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ✅ CERTIFICATE REQUEST SECTION - NEW          -->
+    <!-- ============================================ -->
+    <div class="mt-4">
+        {% if enrollment.progress >= 100 %}
+            <!-- Check if certificate already requested -->
+            {% set cert_exists = false %}
+            {% for cert in current_user.certificates %}
+                {% if cert.course_id == course.id %}
+                    {% set cert_exists = true %}
+                    {% if cert.status == 'sent' %}
+                        <div class="p-4 text-center rounded-4" style="background: linear-gradient(135deg, #d4edda, #c3e6cb); border: 2px solid #28a745;">
+                            <i class="fas fa-check-circle fa-3x" style="color: #28a745;"></i>
+                            <h5 class="fw-bold mt-2" style="color: #155724;">✅ Certificate Sent!</h5>
+                            <p style="color: #155724;">Your certificate has been sent to you. Check your email or download from My Certificates.</p>
+                            <a href="{{ url_for('student_certificates_status') }}" class="btn btn-gold px-4 py-2">
+                                <i class="fas fa-certificate me-2"></i> View My Certificates
+                            </a>
+                        </div>
+                    {% elif cert.status == 'approved' %}
+                        <div class="p-4 text-center rounded-4" style="background: linear-gradient(135deg, #fff3cd, #ffeaa7); border: 2px solid #ffc107;">
+                            <i class="fas fa-clock fa-3x" style="color: #ffc107;"></i>
+                            <h5 class="fw-bold mt-2" style="color: #856404;">⏳ Certificate Approved</h5>
+                            <p style="color: #856404;">Your certificate is approved. Admin will send it to you shortly.</p>
+                            <a href="{{ url_for('student_certificates_status') }}" class="btn btn-gold px-4 py-2">
+                                <i class="fas fa-certificate me-2"></i> View Status
+                            </a>
+                        </div>
+                    {% elif cert.status == 'pending' %}
+                        <div class="p-4 text-center rounded-4" style="background: linear-gradient(135deg, #fff3cd, #ffeaa7); border: 2px solid #ffc107;">
+                            <i class="fas fa-clock fa-3x" style="color: #ffc107;"></i>
+                            <h5 class="fw-bold mt-2" style="color: #856404;">⏳ Certificate Request Pending</h5>
+                            <p style="color: #856404;">Your certificate request is pending admin approval. You'll be notified once approved.</p>
+                            <a href="{{ url_for('student_certificates_status') }}" class="btn btn-gold px-4 py-2">
+                                <i class="fas fa-certificate me-2"></i> View Status
+                            </a>
+                        </div>
+                    {% elif cert.status == 'rejected' %}
+                        <div class="p-4 text-center rounded-4" style="background: linear-gradient(135deg, #f8d7da, #f5c6cb); border: 2px solid #dc3545;">
+                            <i class="fas fa-times-circle fa-3x" style="color: #dc3545;"></i>
+                            <h5 class="fw-bold mt-2" style="color: #721c24;">❌ Certificate Rejected</h5>
+                            <p style="color: #721c24;">Reason: {{ cert.admin_notes or 'Not specified' }}</p>
+                            <p style="color: #721c24;">Contact admin for more details.</p>
+                        </div>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+
+            <!-- If no certificate exists, show request button -->
+            {% if not cert_exists %}
+                <div class="p-4 text-center rounded-4" style="background: linear-gradient(135deg, #f8f0e0, #f0e8d8); border: 2px solid #c9a84c;">
+                    <div class="d-flex align-items-center justify-content-center gap-3 flex-wrap">
+                        <div>
+                            <i class="fas fa-certificate fa-3x" style="color: #c9a84c;"></i>
+                        </div>
+                        <div class="text-start">
+                            <h5 class="fw-bold mb-1" style="color: #1a1a2e;">🎉 Congratulations! You've Completed This Course!</h5>
+                            <p style="color: #7a6a5a; margin-bottom: 0;">Request your certificate now. Admin will review and send it to you.</p>
+                        </div>
+                        <div>
+                            <form method="POST" action="{{ url_for('student_request_certificate', course_id=course.id) }}">
+                                <button type="submit" class="btn btn-gold px-4 py-2" style="border-radius: 50px;">
+                                    <i class="fas fa-certificate me-2"></i> Request Certificate
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+        {% else %}
+            <!-- Not 100% complete -->
+            <div class="p-4 text-center rounded-4" style="background: #f8f6f0; border: 2px dashed #d0c8b8;">
+                <p style="color: #7a6a5a;">
+                    <i class="fas fa-info-circle me-2" style="color: #c9a84c;"></i>
+                    Complete all assignments and quizzes to reach <strong>100%</strong> progress and earn your certificate.
+                    <br>
+                    <span class="fw-bold" style="color: #1a1a2e;">Current Progress: {{ enrollment.progress }}%</span>
+                </p>
+                <div class="progress" style="height: 20px; border-radius: 20px; background: #e9ecef; max-width: 400px; margin: 10px auto;">
+                    <div class="progress-bar rounded-pill" 
+                         style="width: {{ enrollment.progress }}%; background: linear-gradient(90deg, #c9a84c, #b8953a); font-weight: 600; font-size: 0.7rem;">
+                        {{ enrollment.progress }}%
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    /* ✅ Force remove any blue */
+    .table thead {
+        background: #f8f9fa !important;
+    }
+    .table thead th {
+        color: #1a1a2e !important;
+        background: #f8f9fa !important;
+        border-bottom: 2px solid #e9ecef !important;
+    }
+    .card-header {
+        background: transparent !important;
+        border-bottom: none !important;
+    }
+    .btn {
+        transition: all 0.3s ease;
+    }
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(201,168,76,0.20);
+    }
+    .btn-gold {
+        background: linear-gradient(135deg, #c9a84c, #b8953a);
+        color: #fff;
+        border: none;
+        transition: all 0.3s ease;
+    }
+    .btn-gold:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(201,168,76,0.35);
+        color: #fff;
+    }
+    .rounded-4 { border-radius: 20px !important; }
+    .progress { border-radius: 20px; height: 24px; background: #e9ecef; }
+    .progress-bar { font-weight: 600; }
+</style>
+{% endblock %}
